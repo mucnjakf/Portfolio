@@ -1,11 +1,13 @@
-import type { ProjectTechStack } from "./projectTechStack.ts";
+import type { ProjectFact } from "./projectFact.ts";
 import type { ProjectGallerySlide } from "./projectGallerySlide.ts";
+import type { ProjectTechStack } from "./projectTechStack.ts";
 
 export type Project = {
   name: string;
   brow: string;
-  status: "completed" | "in-development";
+  year: number;
   description: string;
+  facts: ProjectFact[];
   techStack: ProjectTechStack[];
-  gallery?: ProjectGallerySlide[];
+  gallery: ProjectGallerySlide[];
 };

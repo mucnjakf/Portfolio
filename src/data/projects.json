@@ -2,8 +2,26 @@
   {
     "name": "OrderPoint",
     "brow": "Bar order management platform",
-    "status": "completed",
-    "description": "Order management system for a bar, built as five real-time web apps - guests scan a table's QR code to order, pay and track it live, bartenders run the queue, tables and register, and the owner manages the menu, floor plan and inventory from a live profit dashboard.",
+    "year": 2026,
+    "description": "Order management system for a bar, built as five real-time web apps\u00a0– guests scan a table’s QR code to order, pay and track it live, bartenders run the queue, tables and register, and the owner manages the menu, floor plan and inventory from a live profit dashboard.",
+    "facts": [
+      {
+        "title": "5",
+        "description": "apps on one API"
+      },
+      {
+        "title": "118",
+        "description": "API endpoints"
+      },
+      {
+        "title": "19",
+        "description": "database tables"
+      },
+      {
+        "title": "37",
+        "description": "wiki pages"
+      }
+    ],
     "techStack": [
       {
         "name": ".NET Blazor",
@@ -66,32 +84,44 @@
       {
         "id": "overview",
         "title": "Overview",
-        "caption": "Five apps sharing one real-time order flow"
+        "caption": "Five apps sharing one real-time order flow",
+        "seconds": 18,
+        "hint": "All three run on one order. Tap a drink on the phone."
       },
       {
         "id": "customer",
         "title": "Customer app",
-        "caption": "Guests scan, order, pay and follow it live"
+        "caption": "Guests scan, order, pay and follow it live",
+        "seconds": 12,
+        "hint": "A working model of the guest’s app. Try it."
       },
       {
         "id": "bar",
         "title": "Bar app",
-        "caption": "The live order queue and tables map"
+        "caption": "The live order queue and tables map",
+        "seconds": 11,
+        "hint": "A working model of the bar’s app. Try it."
       },
       {
         "id": "service",
         "title": "Bartender & Register",
-        "caption": "Orders at the table, payments at the till"
+        "caption": "Orders at the table, payments at the till",
+        "seconds": 10,
+        "reels": ["register", "bartender"]
       },
       {
         "id": "admin",
         "title": "Admin · Orders",
-        "caption": "Every order and payment in real time"
+        "caption": "Every order and payment in real time",
+        "seconds": 8,
+        "reels": ["admin"]
       },
       {
         "id": "management",
         "title": "Admin · Management",
-        "caption": "Menu, floor plan and inventory"
+        "caption": "Menu, floor plan and inventory",
+        "seconds": 8,
+        "reels": ["management"]
       }
     ]
   }

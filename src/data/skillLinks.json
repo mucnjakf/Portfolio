@@ -1,0 +1,249 @@
+[
+  {
+    "skill": "JavaScript",
+    "technologies": ["React.js", "React Native", "Vue.js", "jQuery"],
+    "works": ["Poseidon"]
+  },
+  {
+    "skill": "TypeScript",
+    "works": ["Construction Workforce Management Platform"]
+  },
+  {
+    "skill": "C#",
+    "technologies": [
+      ".NET Blazor",
+      ".NET MVC",
+      ".NET WPF",
+      ".NET Web API",
+      ".NET Minimal API",
+      "ASP.NET Core"
+    ]
+  },
+  {
+    "skill": "HTML",
+    "technologies": [".NET Blazor", ".NET MVC", "React.js", "Vue.js", "Astro"]
+  },
+  {
+    "skill": "CSS",
+    "technologies": [".NET Blazor", ".NET MVC", "React.js", "Vue.js", "Astro"]
+  },
+  {
+    "skill": "React.js",
+    "technologies": ["React Native"]
+  },
+  {
+    "skill": ".NET Razor Pages",
+    "works": ["Technical Security Solution"]
+  },
+  {
+    "skill": "Bootstrap",
+    "technologies": ["React Bootstrap"],
+    "works": ["GymLog", "Poseidon", "TaskMaster"]
+  },
+  {
+    "skill": "xUnit",
+    "works": ["Bookify", "DevHabit", "GymLog"]
+  },
+  {
+    "skill": "NSubstitute",
+    "works": ["Bookify", "GymLog"]
+  },
+  {
+    "skill": "EF Core",
+    "works": ["Bookify", "DevHabit", "GymLog", "BillTracker", "Poseidon"]
+  },
+  {
+    "skill": "Identity",
+    "works": ["DevHabit", "Poseidon"]
+  },
+  {
+    "skill": "Modular monolith",
+    "works": ["Lift-Mučnjak system", "Herculean", "OrderPoint"]
+  },
+  {
+    "skill": "Microservices",
+    "works": ["User Management System"]
+  },
+  {
+    "skill": "Event-driven",
+    "works": ["Herculean", "Bookify"]
+  },
+  {
+    "skill": "Clean arch.",
+    "works": ["Herculean", "OrderPoint", "Bookify", "GymLog"]
+  },
+  {
+    "skill": "Domain-driven design",
+    "works": ["Herculean", "Bookify"]
+  },
+  {
+    "skill": "REST",
+    "technologies": [
+      ".NET Web API",
+      ".NET Minimal API",
+      "ASP.NET Core",
+      "Spring Boot"
+    ]
+  },
+  {
+    "skill": "Layered arch.",
+    "works": ["Poseidon", "TaskMaster"]
+  },
+  {
+    "skill": "GitHub",
+    "technologies": ["GitHub Actions"],
+    "kinds": ["project"]
+  },
+  {
+    "skill": "GitLab",
+    "works": [
+      "User Management System",
+      "Visitor Announcement System",
+      "Conference Device Management Tool",
+      "Technical Security Solution"
+    ]
+  },
+  {
+    "skill": "Docker",
+    "technologies": ["Testcontainers"],
+    "works": ["OrderPoint", "GymLog"]
+  },
+  {
+    "skill": "Azure",
+    "technologies": ["Azure Storage", "Azure AD B2C"]
+  },
+  {
+    "skill": "SQL",
+    "technologies": ["PostgreSQL", "MS SQL Server"]
+  },
+  {
+    "skill": "DI",
+    "technologies": [
+      ".NET Blazor",
+      ".NET MVC",
+      ".NET Web API",
+      ".NET Minimal API",
+      "ASP.NET Core",
+      "Spring Boot"
+    ]
+  },
+  {
+    "skill": "CQRS",
+    "works": [
+      "Lift-Mučnjak system",
+      "Herculean",
+      "OrderPoint",
+      "Bookify",
+      "GymLog"
+    ]
+  },
+  {
+    "skill": "Mediator",
+    "technologies": ["MediatR"]
+  },
+  {
+    "skill": "Repository",
+    "works": ["OrderPoint", "Bookify", "GymLog", "Poseidon", "TaskMaster"]
+  },
+  {
+    "skill": "Unit-of-work",
+    "works": ["OrderPoint", "Bookify", "GymLog"]
+  },
+  {
+    "skill": "Factory",
+    "works": ["Bookify"]
+  },
+  {
+    "skill": "Singleton",
+    "works": ["OrderPoint", "Bookify", "DevHabit", "BillTracker", "Poseidon"]
+  },
+  {
+    "skill": "SOLID",
+    "kinds": ["contract", "studio", "project"]
+  },
+  {
+    "skill": "KISS",
+    "kinds": ["contract", "studio", "project"]
+  },
+  {
+    "skill": "YAGNI",
+    "kinds": ["contract", "studio", "project"]
+  },
+  {
+    "skill": "DRY",
+    "kinds": ["contract", "studio", "project"]
+  },
+  {
+    "skill": "Agile",
+    "kinds": ["contract", "studio"]
+  },
+  {
+    "skill": "Scrum",
+    "kinds": ["contract"]
+  },
+  {
+    "skill": "Kanban",
+    "kinds": ["studio"]
+  },
+  {
+    "skill": "Rider",
+    "technologies": [
+      ".NET Blazor",
+      ".NET MVC",
+      ".NET WPF",
+      ".NET Web API",
+      ".NET Minimal API",
+      "ASP.NET Core"
+    ]
+  },
+  {
+    "skill": "WebStorm",
+    "technologies": ["React.js", "React Native", "Vue.js"]
+  },
+  {
+    "skill": "DataGrip",
+    "technologies": ["PostgreSQL", "MS SQL Server"]
+  },
+  {
+    "skill": "VS Code",
+    "works": ["Lift-Mučnjak website", "BillTracker", "TaskMaster"]
+  },
+  {
+    "skill": "Postman",
+    "technologies": [
+      ".NET Web API",
+      ".NET Minimal API",
+      "ASP.NET Core",
+      "Spring Boot"
+    ]
+  },
+  {
+    "skill": "Claude Code",
+    "works": ["OrderPoint"]
+  },
+  {
+    "skill": "Notion",
+    "kinds": ["studio"]
+  },
+  {
+    "skill": "Google Workspace",
+    "kinds": ["studio"]
+  },
+  {
+    "skill": "Figma",
+    "kinds": ["studio"]
+  },
+  {
+    "skill": "macOS",
+    "kinds": ["studio"]
+  },
+  {
+    "skill": "Linux",
+    "technologies": ["Docker"],
+    "works": ["Bookify", "DevHabit", "GymLog"]
+  },
+  {
+    "skill": "Windows",
+    "technologies": [".NET WPF"]
+  }
+]

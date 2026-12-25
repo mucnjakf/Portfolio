@@ -1,5 +1,6 @@
-import type { StudioService } from "./studioService.ts";
 import type { StudioProcessStep } from "./studioProcessStep.ts";
+import type { StudioService } from "./studioService.ts";
+import type { StudioWork } from "./studioWork.ts";
 
 export type Studio = {
   name: string;
@@ -11,4 +12,5 @@ export type Studio = {
   contactUrl: string;
   services: StudioService[];
   process: StudioProcessStep[];
+  works: StudioWork[];
 };

@@ -1,0 +1,31 @@
+[
+  {
+    "project": "Bookify",
+    "url": "/api/apartments/search/start-date/2026-07-01/end-date/2026-07-08",
+    "body": [
+      {
+        "id": "0198f3c2-7d41-7c0e-9a55-3f1b2c84d6aa",
+        "name": "Old town apartment",
+        "description": "Two rooms, sea view",
+        "price": 84.5,
+        "currency": "EUR",
+        "address": {
+          "country": "Croatia",
+          "state": "Split-Dalmatia",
+          "zipCode": "21000",
+          "city": "Split",
+          "street": "Riva 4"
+        }
+      }
+    ]
+  },
+  {
+    "project": "DevHabit",
+    "url": "/entries/stats",
+    "body": {
+      "totalEntries": 214,
+      "currentStreak": 12,
+      "longestStreak": 31
+    }
+  }
+]

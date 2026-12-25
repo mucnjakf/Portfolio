@@ -15,9 +15,9 @@ Every configuration file in the repository and what it sets. The site has no env
 
 | File | What it sets |
 | --- | --- |
-| `.oxlintrc.json` | Plugins `react`, `typescript`, `oxc`; `react/rules-of-hooks` as an error; `react/only-export-components` as a warning, constants allowed |
+| `.oxlintrc.json` | Plugins `react`, `typescript`, `oxc`; `react/rules-of-hooks` as an error; `react/only-export-components` as a warning, constants allowed; `design` and `src/vendor` left out |
 | `.prettierrc` | `prettier-plugin-tailwindcss` with `index.css` as the Tailwind stylesheet; `endOfLine: auto` |
-| `.prettierignore` | `build`, `coverage` |
+| `.prettierignore` | `build`, `coverage`, `src/vendor` |
 
 `index.html` is kept in its own four-space style and is not run through Prettier.
 
@@ -25,28 +25,35 @@ Every configuration file in the repository and what it sets. The site has no env
 
 `index.html` holds everything that isn't a component:
 
-- `<html lang="en" class="scroll-smooth dark">` and the body background.
-- The title, description, canonical address, `theme-color`, Open Graph and Twitter tags ([Performance and SEO](Performance-and-SEO)).
-- The favicon (`/favicon.svg`), the Google Fonts links and `index.css`.
-- The theme script that sets `dark` before the first paint ([Styling and theme](Styling-and-Theme#dark-mode)).
+- `<html>` with the language, the `dark` class, smooth scrolling, and `data-splash`, which says how far the splash is.
+- The title, description, canonical address, `theme-color`, Open Graph and Twitter tags ([Performance and SEO](Performance-and-SEO#search-and-sharing)).
+- The icons, `index.css`, and the page's font, which is preloaded.
+- A script that runs before the first paint. It sets `dark` ([Styling and theme](Styling-and-Theme#dark-mode)), sets `--hair` to one line of the screen, and notes when the page was first shown.
+- The splash ([Animation](Animation#the-splash)).
 
-## Theme
+## Styles
 
-`index.css` imports Tailwind, defines the `dark` variant and the theme tokens: the two font families and the blue scale ([Styling and theme](Styling-and-Theme)).
+`index.css` is the only stylesheet:
+
+| Part | What it holds |
+| --- | --- |
+| `@font-face` | The three bundled fonts |
+| `@theme` | The tokens: colours, fonts, text sizes, breakpoints, spacing, easing, animations ([Styling and theme](Styling-and-Theme#tokens)) |
+| Base | Dark colours, focus, the pause and reduced motion rules |
+| `@utility` | `sheet`, `cells`, `cell`, `band`, `act` |
+| Splash | Its styles, by stage |
 
 ## Deployment
 
 `.github/workflows/deploy.yml` builds and publishes the site; see [Deployment](Deployment).
 
-## Showcase rendering
+## Share image and touch icon
 
-Constants at the top of `design/showcase/render.py`:
+`design/share/render.mjs` opens two HTML files in a headless browser and saves what it sees:
 
-| Constant | Value |
-| --- | --- |
-| `PROJECTS` | `orderpoint` |
-| `SLIDES` | Slide ids per project with a gallery (OrderPoint: `overview`, `customer`, `bar`, `service`, `admin`, `management`) |
-| `THEMES` | `light`, `dark` |
-| `WIDTH`, `HEIGHT`, `SCALE` | 1200 × 800 at 2×, so images are 2400 × 1600 |
-| `OG`, `OG_WIDTH`, `OG_HEIGHT` | `public/og-image.png`, 1200 × 630 at 1× |
-| `BROWSER` (environment) | Path to the browser; defaults to Microsoft Edge |
+| Source | Result | Size |
+| --- | --- | --- |
+| `design/share/share.html` | `public/og-image.png` | 1200 × 630 |
+| `design/share/icon.html` | `public/apple-touch-icon.png` | 180 × 180 |
+
+`BROWSER` (an environment variable) is the path to the browser; without it, Microsoft Edge at its usual place on Windows.

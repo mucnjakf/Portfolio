@@ -1,52 +1,72 @@
 # Animation
 
-Three kinds of motion: reveals with **Motion**, the project gallery with **Motion**, and the background dot grid on a **canvas**. All of them respect the visitor's reduced motion setting.
+Almost everything on the page moves, and all of it can be stopped. Most motion is written in the project: small hooks that count time, CSS transitions, and two canvases. The **Motion** library is only used for a few things.
 
-## Reduced motion
+## When things move
 
-| Where | With "reduce motion" on |
+What moves by itself runs only while all of these are true:
+
+- it is on screen,
+- the browser tab is shown,
+- the visitor hasn't pressed "Pause motion",
+- the visitor's system doesn't ask for reduced motion.
+
+`MotionService` answers the last two, and `useMotion` tells components about them. The studio's working models follow it too.
+
+| State | What happens |
 | --- | --- |
-| Motion (reveals, gallery) | `<MotionConfig reducedMotion="user">` in `App.tsx`: transforms (zoom, slide) are dropped, fades stay |
-| Tailwind loops | The scroll hint's bounce and the badge's pulse use `motion-safe:`, so they don't run |
-| DotField | Draws once, follows the pointer without easing, no wave, and redraws only on pointer and scroll |
+| Paused | Everything stops where it is. What answers the visitor (hover, opening something, picking a skill) goes on. |
+| Reduced motion | No splash, and every drawing shows one picture that says the most. The page jumps instead of scrolling smoothly. |
 
-## Reveals (`ScrollReveal`)
+Content is never hidden until an animation has run: there are no reveals on scroll.
 
-A `motion.div` that fades and zooms blocks in as they scroll into view.
+## The hooks
 
-| Setting | Value |
-| --- | --- |
-| From → to | opacity 0 → 1, scale 0.95 → 1 |
-| Duration and easing | 0.8 s, `[0.22, 1, 0.36, 1]` |
-| Trigger | 10 % of the block in view (`amount: 0.1`), every time it enters (`once: false`) |
-| Stagger | `delay={index * 0.1}` for cards, `index * 0.05` for denser lists |
-
-Wrap a block in `<ScrollReveal>` rather than writing a new `motion.*` animation.
-
-## Gallery
-
-Slides enter from the side they come from and leave to the other, with a fade (0.5 s, the same easing). Dragging the slide sideways is Motion's `drag="x"`; see [Project gallery](Project-Gallery).
-
-## DotField
-
-`src/components/animation/DotField.tsx` draws a grid of dots on a canvas. Near the pointer the dots swell, brighten, tint slightly towards the accent blue and are pushed away; a slow diagonal wave runs across the grid. Elements marked `data-bg-mute` damp the effect behind them, fading out over 90 px.
-
-| Setting | Hero | Page |
+| Hook | What it does | Used by |
 | --- | --- | --- |
-| Spacing | 24 px | 28 px |
-| Dot size, idle → near the pointer | 1.1 → 1.7 | 0.9 → 1.15 |
-| Opacity, idle → near the pointer | 0.26 → 0.45 | 0.15 → 0.24 |
-| Pointer radius | 150 px | 120 px |
-| Push | 5 px | 2 px |
-| Glow under the pointer | 0.006 | 0.004 |
-| Tint towards blue | 0.05 | 0.05 |
-| Wave | 1.8 | 0.8 |
-| Parallax on scroll | none | 0.3 |
-| Mute behind `data-bg-mute` | 0.18 | off |
+| `useLoop(target, frame)` | Calls `frame(seconds, delta)` for every frame while things may move. The others are built on it. | Contracts chart, stairs, vessels, OrderPoint's models |
+| `useStory(target, seconds[], options)` | Goes through moments, each as long as its number of seconds, and returns the current one. `rest` is the moment shown without motion. | The hero's order, scenes, services, certificates, figures |
+| `useEntries(target, count, phases)` | Something is written down and saved, one entry after the other | GymLog, BillTracker |
+| `useCount(target, goal)` | Counts up to a number once | The hero's figures |
+| `useSmooth(value)` | Follows a number to its next value | OrderPoint's dashboard, BillTracker |
+| `useSweep(target)` | A line passes over the target once, in six seconds | The studio's services |
+| `useCanvas(canvas, draw)` | A canvas that draws every frame, and once more when its size or the theme changes | The tangled lines |
+| `useReel(target, id, size)` | Goes through recorded screens with a pointer | OrderPoint |
 
-- `wave` scales against the idle → active size and opacity range, so when the pointer effect is made subtler, `wave` is raised to keep the ambient wave the same.
-- The pointer position is eased (12 % per frame) and its strength fades in and out (6 % per frame).
-- The canvas follows the device pixel ratio, capped at 2.
-- It stops drawing while off screen (`IntersectionObserver`), and the page grid skips frames while the hero covers the whole screen.
-- Dot and accent colours come from a small light and dark palette, read from the `dark` class on every frame.
-- The canvases are `aria-hidden` and ignore the pointer (`pointer-events-none`).
+Seconds only count while a loop runs, so nothing jumps after a pause.
+
+## The splash
+
+The splash is static markup in `index.html`, with its styles in `index.css`, so its first line moves before any JavaScript has loaded. `SplashService` takes over when React is ready.
+
+| Stage (`data-splash`) | What is shown | Time |
+| --- | --- | --- |
+| empty | One line runs in from the left | until the page is ready |
+| `play` | The line writes the logo and opens into its square | about 1.9 s in all |
+| `out` | The page opens along the line, and the logo goes to where the hero's lines meet, or to the header | 1 s |
+| `done` | The splash is gone | |
+
+Any press or key skips to `out`. With reduced motion it is never shown.
+
+## CSS animations
+
+Loops and one-off effects are tokens in `index.css` (`--animate-blink`, `--animate-pass`, `--animate-stack` …). The endless ones are switched off under `[data-motion="paused"]`, so a new one needs a line there. For reduced motion one rule at the end of the base styles ends every animation and transition at once.
+
+## The tangled lines
+
+| Canvas | Where | What it does |
+| --- | --- | --- |
+| `TangleCanvas` | Hero | Twelve lines fan out after the splash, run to the logo, and straighten as the page scrolls on |
+| `SettleCanvas` | How we work | Sixteen lines that settle on the line of the steps, some at each step |
+
+`StrandService` gives every line its own numbers, the same on every visit. The canvases draw in CSS pixels, at most at twice the density, and are hidden from screen readers.
+
+## Motion
+
+- `useInView` starts the demo, the studio's works, the recordings and the sweeps.
+- `animate` moves the numbers in `useSmooth`.
+- OrderPoint's slides fade with `AnimatePresence`, through `LazyMotion` and `m.div`. `motion.div` would bring the whole library, so it isn't used.
+
+## Hover
+
+What can be pressed answers with a transition of 140 ms, or 240 ms where a line runs. The rules are on [Styling and theme](Styling-and-Theme#shapes-and-details).

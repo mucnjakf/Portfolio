@@ -1,0 +1,38 @@
+[
+  {
+    "language": "EN",
+    "title": "My tasks",
+    "columns": ["To do", "In progress", "Done"],
+    "tasks": [
+      "Write report",
+      "Review pull request",
+      "Plan sprint",
+      "Update roles"
+    ],
+    "priorities": ["High", "Medium", "Low", "Medium"]
+  },
+  {
+    "language": "HR",
+    "title": "Moji zadaci",
+    "columns": ["Za napraviti", "U tijeku", "Gotovo"],
+    "tasks": [
+      "Napiši izvještaj",
+      "Pregledaj kod",
+      "Isplaniraj sprint",
+      "Ažuriraj uloge"
+    ],
+    "priorities": ["Visok", "Srednji", "Nizak", "Srednji"]
+  },
+  {
+    "language": "IT",
+    "title": "Le mie attività",
+    "columns": ["Da fare", "In corso", "Fatto"],
+    "tasks": [
+      "Scrivi il rapporto",
+      "Rivedi il codice",
+      "Pianifica lo sprint",
+      "Aggiorna i ruoli"
+    ],
+    "priorities": ["Alta", "Media", "Bassa", "Media"]
+  }
+]

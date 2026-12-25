@@ -3,5 +3,4 @@ export type Education = {
   institution: string;
   dateRange: string;
   description: string;
-  icon: string;
 };

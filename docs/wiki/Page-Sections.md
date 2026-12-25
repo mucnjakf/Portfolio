@@ -4,62 +4,68 @@ The page from top to bottom: what each section shows, where its content comes fr
 
 | Section | Anchor | Data | Component |
 | --- | --- | --- | --- |
-| Navigation bar | | | `navigation/NavBar.tsx` |
-| [Profile](#profile) | `#profile` | `profile.json` | `profile/ProfileSection.tsx` |
+| [Header](#header) | | `sections.json` | `navigation/NavBar.tsx` |
+| [Hero](#hero) | `#top` | `profile.json`, `orderStory.json` | `profile/ProfileSection.tsx`, `layers/LayerStack.tsx` |
+| [Projects](#projects) | `#projects` | `projects.json`, `otherProjects.json` | `projects/ProjectsSection.tsx`, `orderpoint/OrderPointShow.tsx` |
 | [Studio](#studio) | `#studio` | `studio.json` | `studio/StudioSection.tsx` |
-| [Projects](#projects) | `#projects` | `projects.json`, `otherProjects.json` | `projects/ProjectsSection.tsx`, `ProjectInfo.tsx`, `ProjectGallery.tsx`, `OtherProjectCard.tsx` |
 | [Skills](#skills) | `#skills` | `skills.json` | `skills/SkillsSection.tsx` |
 | [Contracts](#contracts) | `#contracts` | `experience.json` | `experience/ExperienceSection.tsx` |
 | [Education](#education) | `#education` | `education.json`, `certificates.json` | `education/EducationSection.tsx` |
-| [Footer](#footer) | | `profile.json` | `navigation/Footer.tsx` |
+| [Contact](#contact) | `#contact` | `profile.json`, `studio.json` | `contact/ContactSection.tsx` |
+| [Footer](#footer) | | `profile.json`, `studio.json` | `navigation/Footer.tsx` |
 
-Components are under `src/components`. Sections alternate between a plain and a lightly shaded background: Studio, Skills and Education are shaded.
+Components are under `src/components`. Inside the sections, `#services` and `#built` lead to parts of the studio, `#project-<name>` to a smaller project and `#contract-<number>` to a contract, 0 being the newest.
 
-## Profile
+## Header
 
-The hero fills the first screen, over the stronger dot grid.
+The logo with the full name, the sections, the search, the resume and the theme switch, in cells divided by lines. Below 960 px only the logo, the search and a menu button remain.
 
-- **Portrait** (`src/assets/portrait.webp`, 288 px, shown at 144 px in a circle).
-- **"Available for hire"** badge with a pulsing dot.
-- **Role** as the brow, the **full name** as the page's only `h1`, and the **introduction**.
-- **Contact icons:** phone, email, Minimalist (the studio's M mark), LinkedIn and GitHub.
-- **Highlights:** three numbers with a label each, side by side on wider screens and stacked on phones.
-- **Scroll hint** to the Studio section (wider screens only).
+## Hero
 
-The text block and the highlights are [mute zones](Glossary), so the dot grid stays quiet behind them.
+- **Left:** the name and role (the page's only `h1`), the introduction (phones show only its first sentence), "Start a project" and "See the projects". Tangled lines run behind the text and end in the logo.
+- **Right:** four plates, one per layer: Frontend, Backend, Architecture and Infrastructure. An order of OrderPoint goes down through them and the answer comes back up, with a few words beside each layer. Pressing a plate or its name turns it to face the reader and the others leave; "Put it back" or Esc returns it. A drag turns the stack.
+- **Below:** the three highlights, counted up together with a drawing of as many marks, and "Available for hire".
+
+## Projects
+
+- **OrderPoint**, the main project: its [demo](OrderPoint-Demo), then what it is, four figures, the tech stack, and links to its repository and wiki.
+- **Other projects:** a card for each smaller project with its [drawing](Project-Drawings), what it is, the year, the name, a description, the tech stack and "View on GitHub". Three in a row on desktops and two on tablets. Phones have a list of names where one is open at a time, with the first sentence of its description.
+- **More on GitHub:** a link to the profile.
+
+Every GitHub link is built from the project's name: `github.com/mucnjakf/<name>`.
 
 ## Studio
 
 Minimalist, the studio Filip directs.
 
-- The role as a blue badge, the studio's **wordmark** (Archivo, uppercase, with a square dot), the **tagline**, a description and a short note.
-- **Visit the studio** (primary) and **Start a project** (secondary) buttons, linking to the studio's site and contact page.
-- **Services:** four cards with an icon, a title and a description, in two columns on wider screens.
-- **How we work:** six numbered steps in one row on large screens, three on tablets and one column on phones.
-
-## Projects
-
-One block per project, separated by dividers, followed by a "More on GitHub" call to action.
-
-- The **brow** (what the project is), the **name**, the **status badge**, the description and the **tech stack**.
-- A **GitHub** button linking to `github.com/mucnjakf/<name>`.
-- The **showcase**: one image, or a gallery with arrows, dots and captions ([Project gallery](Project-Gallery)).
-- On wider screens the text takes 5 of 12 columns and the image 7; every other project swaps the sides.
-
-Below the featured projects, **Other projects** lists smaller repositories without screenshots as a grid of cards (one column on phones, two from 650px, three from 1026px). Each card shows an icon, the year, the brow and name, a short description, the tech stack and a **GitHub** button.
+- **The founder:** the portrait, the tagline, the description and Filip's role. Under them a drawing of "no layers between you and the people writing the code": a request loses something at each of three layers, and arrives whole once they are gone.
+- **Services:** four, each with a drawing of the change it makes. On phones one is open at a time.
+- **How we work:** six steps under tangled lines that settle, step by step.
+- **Built by the studio:** three projects with their results and a link to the case study. The system and the phone app are working models, the website is a recording. On desktops they share one stage and take turns until a visitor picks one, and the open text fills its card; elsewhere they follow each other.
 
 ## Skills
 
-Six areas (Frontend, Backend, Architecture, Infrastructure, Paradigms, Tools), each with an icon and groups of badges such as "Frameworks" or "Testing". Highlighted badges are blue. Two columns on wider screens, one on phones, with dividers between rows.
+Six areas with groups of skills. Skills with a stronger outline are the core ones. A skill that was used somewhere shows in how many contracts, studio projects and projects, and picking it (or pointing at it) lists them in the panel on the right, joined by a line. On phones the panel stays under the header. Until a visitor does something, it goes through the core skills on screen by itself.
+
+The first four areas are the layers of the hero, and their icons are the same four plates.
 
 ## Contracts
 
-A vertical timeline of companies, newest first. Each entry shows the company **logo**, name and location, then every project done there: name, date range, description and tech stack. A company with several projects lists them under one logo.
+- **The chart:** a line through the years that climbs a level with every company, with a mark for each contract, and on to the edge: available for hire. While the list is read, the logo rides along the line to the contract being read. It stays in the window as long as the list is on screen.
+- **The list:** newest first. Each company has its logo, name and location, then its contracts with dates, description and tech stack.
+
+Below 960 px the chart stands above the list, and the logo rides by itself.
 
 ## Education
 
-The same timeline style for degrees: school **logo**, degree, dates, school and the subjects studied. Below it, **certificates** as cards that open their verification page in a new tab.
+Three schools as stairs, the oldest lowest, with a line that climbs them from one side of the page to the other. Each has the logo, years, degree, school and subjects. Below them the **certificates**, each a link to its verification page, with a small drawing that gets signed and stamped.
+
+Below 960 px the stairs are a small chart above the schools.
+
+## Contact
+
+"Tell me what you are trying to build" with "Start a project" on the left, and on the right the email (with a button that copies it), phone, resume, studio, LinkedIn and GitHub.
 
 ## Footer
 
-The year on the left; phone, email, Minimalist, LinkedIn and GitHub as small flat icons on the right, from the same `profile.json` links as the hero.
+The year and name, the studio, "Pause motion" and "To the top".

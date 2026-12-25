@@ -1,0 +1,88 @@
+{
+  "week": [
+    [
+      {
+        "exercise": "Squat",
+        "category": "Strength",
+        "sets": 5,
+        "reps": 5,
+        "minutes": 30
+      },
+      {
+        "exercise": "Row",
+        "category": "Strength",
+        "sets": 4,
+        "reps": 8,
+        "minutes": 20
+      }
+    ],
+    [
+      {
+        "exercise": "Run",
+        "category": "Cardio",
+        "sets": 1,
+        "reps": 1,
+        "minutes": 40
+      }
+    ],
+    [
+      {
+        "exercise": "Deadlift",
+        "category": "Strength",
+        "sets": 3,
+        "reps": 5,
+        "minutes": 25
+      },
+      {
+        "exercise": "Plank",
+        "category": "Strength",
+        "sets": 3,
+        "reps": 1,
+        "minutes": 10
+      },
+      {
+        "exercise": "Stretching",
+        "category": "Mobility",
+        "sets": 1,
+        "reps": 10,
+        "minutes": 15
+      }
+    ],
+    [
+      {
+        "exercise": "Overhead press",
+        "category": "Strength",
+        "sets": 4,
+        "reps": 6,
+        "minutes": 20
+      }
+    ],
+    [],
+    [],
+    []
+  ],
+  "today": 3,
+  "new": [
+    {
+      "exercise": "Bench press",
+      "category": "Strength",
+      "sets": 4,
+      "reps": 8,
+      "minutes": 25
+    },
+    {
+      "exercise": "Jump rope",
+      "category": "Cardio",
+      "sets": 3,
+      "reps": 100,
+      "minutes": 15
+    },
+    {
+      "exercise": "Hip openers",
+      "category": "Mobility",
+      "sets": 2,
+      "reps": 10,
+      "minutes": 10
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "start": { "earned": 1480, "bills": 38 },
+  "trend": [38, 52, 45, 61, 55, 72, 64, 58, 76, 70, 84],
+  "products": [
+    { "name": "Monitor", "price": 189, "sold": 14 },
+    { "name": "Keyboard", "price": 79, "sold": 11 },
+    { "name": "Headset", "price": 64, "sold": 9 },
+    { "name": "Desk lamp", "price": 42, "sold": 6 }
+  ],
+  "bills": [
+    {
+      "number": 204,
+      "customer": "Peter Holland",
+      "city": "New York",
+      "lines": [
+        { "product": "Monitor", "count": 1 },
+        { "product": "Keyboard", "count": 1 }
+      ]
+    },
+    {
+      "number": 205,
+      "customer": "Ana Kovač",
+      "city": "Zagreb",
+      "lines": [
+        { "product": "Headset", "count": 2 },
+        { "product": "Desk lamp", "count": 1 }
+      ]
+    },
+    {
+      "number": 206,
+      "customer": "Marco Rossi",
+      "city": "Trieste",
+      "lines": [
+        { "product": "Monitor", "count": 1 },
+        { "product": "Desk lamp", "count": 2 }
+      ]
+    }
+  ]
+}

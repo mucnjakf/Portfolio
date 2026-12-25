@@ -1,105 +1,57 @@
-import Subtitle from "../typography/Subtitle.tsx";
-import Badge from "../display/Badge.tsx";
-import Paragraph from "../typography/Paragraph.tsx";
-import TechStackGroup from "../display/TechStackGroup.tsx";
-import ButtonLinkSecondary from "../button/ButtonLinkSecondary.tsx";
-import { FaGithub } from "react-icons/fa";
-import { LuClock, LuCircleCheck } from "react-icons/lu";
-import type { ProjectInfoProps } from "../../propTypes/projectInfoProps.ts";
-import ProjectGallery from "./ProjectGallery.tsx";
+import CellLink from "../button/CellLink.tsx";
+import TechTags from "../display/TechTags.tsx";
+import OrderPointShow from "../orderpoint/OrderPointShow.tsx";
+import { DataService } from "../../services/dataService.tsx";
+import type { Project } from "../../types/project.ts";
 
-import OrderPointOverviewLight from "../../assets/projects/orderpoint/overview-light.webp";
-import OrderPointOverviewDark from "../../assets/projects/orderpoint/overview-dark.webp";
-import OrderPointCustomerLight from "../../assets/projects/orderpoint/customer-light.webp";
-import OrderPointCustomerDark from "../../assets/projects/orderpoint/customer-dark.webp";
-import OrderPointBarLight from "../../assets/projects/orderpoint/bar-light.webp";
-import OrderPointBarDark from "../../assets/projects/orderpoint/bar-dark.webp";
-import OrderPointServiceLight from "../../assets/projects/orderpoint/service-light.webp";
-import OrderPointServiceDark from "../../assets/projects/orderpoint/service-dark.webp";
-import OrderPointAdminLight from "../../assets/projects/orderpoint/admin-light.webp";
-import OrderPointAdminDark from "../../assets/projects/orderpoint/admin-dark.webp";
-import OrderPointManagementLight from "../../assets/projects/orderpoint/management-light.webp";
-import OrderPointManagementDark from "../../assets/projects/orderpoint/management-dark.webp";
-
-// Showcase images per project, keyed by gallery slide id ("showcase" for single-image projects)
-const ProjectMap: Record<
-  string,
-  Record<string, { light: string; dark: string }>
-> = {
-  OrderPoint: {
-    overview: { light: OrderPointOverviewLight, dark: OrderPointOverviewDark },
-    customer: { light: OrderPointCustomerLight, dark: OrderPointCustomerDark },
-    bar: { light: OrderPointBarLight, dark: OrderPointBarDark },
-    service: { light: OrderPointServiceLight, dark: OrderPointServiceDark },
-    admin: { light: OrderPointAdminLight, dark: OrderPointAdminDark },
-    management: {
-      light: OrderPointManagementLight,
-      dark: OrderPointManagementDark,
-    },
-  },
-};
-
-function ProjectInfo({
-  subtitle,
-  brow,
-  status,
-  paragraph,
-  techStackBadges,
-  image,
-  gallery,
-  reverse,
-}: ProjectInfoProps) {
-  const isCompleted = status === "completed";
-
-  const showcases = ProjectMap[image] ?? {};
-  const slides = (
-    gallery ?? [{ id: "showcase", title: subtitle, caption: "" }]
-  ).flatMap((slide) =>
-    showcases[slide.id] ? [{ ...slide, ...showcases[slide.id] }] : [],
-  );
+// The main project: its apps at work, and then in words, numbers and links
+function ProjectInfo({ project }: { project: Project }) {
+  const { name, brow, description, facts, techStack, gallery } = project;
+  const { github } = DataService.getProfile().socialLinks;
 
   return (
-    <div className="grid grid-cols-1 items-center gap-8 min-[768px]:grid-cols-12 min-[768px]:gap-10">
-      <div
-        className={`order-1 flex flex-col justify-center gap-4 min-[768px]:col-span-5 min-[768px]:gap-2 ${reverse ? "min-[768px]:order-2" : "min-[768px]:order-1"}`}
-      >
-        <Subtitle text={subtitle} brow={brow} as="h3" />
+    <>
+      <OrderPointShow name={name} slides={gallery} />
 
-        <div className="self-start">
-          <Badge
-            text={isCompleted ? "Completed" : "In development"}
-            bgColor={
-              isCompleted
-                ? "bg-green-300/50 dark:bg-green-800/30"
-                : "bg-orange-300/50 dark:bg-orange-700/20"
-            }
-            textColor={isCompleted ? "text-green-600" : "text-orange-400"}
-            icon={isCompleted ? <LuCircleCheck /> : <LuClock />}
-          />
+      {/* The six columns of the tabs above go on, so the lines of the figures meet theirs */}
+      <article className="cells lg:grid-cols-6 lg:grid-rows-[auto_1fr_auto]">
+        <div className="cell grid content-start gap-3.5 p-pad lg:col-span-2 lg:row-span-3">
+          <p className="text-xs text-graphite">{brow}</p>
+          <h3 className="text-3xl font-medium">{name}</h3>
+          <p className="max-w-[58ch] text-soft">{description}</p>
         </div>
 
-        <Paragraph text={paragraph} />
+        <dl className="cells grid-cols-2 sm:grid-cols-4 lg:col-span-4">
+          {facts.map((fact) => (
+            <div
+              key={fact.title}
+              className="cell grid content-start gap-1.5 px-pad pt-5 pb-[22px]"
+            >
+              <dt className="order-2 text-sm text-soft">{fact.description}</dt>
+              <dd className="text-figure font-medium">{fact.title}</dd>
+            </div>
+          ))}
+        </dl>
 
-        <TechStackGroup title="Tech stack" badges={techStackBadges} />
-
-        <div className="mt-2 self-start">
-          <ButtonLinkSecondary
-            text="GitHub"
-            label={`${subtitle} on GitHub`}
-            href={`https://github.com/mucnjakf/${subtitle}`}
-            icon={FaGithub}
-          />
+        <div className="cell p-pad lg:col-span-4">
+          <TechTags tags={techStack} />
         </div>
-      </div>
 
-      {slides.length > 0 && (
-        <div
-          className={`order-2 flex flex-col justify-center min-[768px]:col-span-7 ${reverse ? "min-[768px]:order-1" : "min-[768px]:order-2"}`}
-        >
-          <ProjectGallery name={subtitle} slides={slides} />
+        <div className="cells sm:grid-cols-2 lg:col-span-4">
+          <div className="cell">
+            <CellLink
+              href={`${github}/${name}`}
+              label={`View on GitHub: ${name}`}
+            >
+              View on GitHub
+            </CellLink>
+          </div>
+          <div className="cell">
+            <CellLink href={`${github}/${name}/wiki`}>Read the wiki</CellLink>
+          </div>
         </div>
-      )}
-    </div>
+      </article>
+    </>
   );
 }
 

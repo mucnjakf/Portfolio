@@ -1,21 +1,582 @@
-/* Inter and Archivo are loaded from Google Fonts in index.html */
-@import "tailwindcss";
+/* Only the site is scanned for classes, not design/ and docs/ */
+@import "tailwindcss" source("./src");
+@source "./index.html";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-archivo: "Archivo", Helvetica, Arial, sans-serif;
+/* Subsets with the letters and weights the site uses */
+@font-face {
+  font-family: "Archivo";
+  src: url("./src/assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("./src/assets/fonts/geist.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./src/assets/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
 
-  --color-blue-50: #edf9ff;
-  --color-blue-100: #d6f0ff;
-  --color-blue-200: #b5e6ff;
-  --color-blue-300: #83d8ff;
-  --color-blue-400: #48c2ff;
-  --color-blue-500: #1ea4ff;
-  --color-blue-600: #068aff;
-  --color-blue-700: #007aff;
-  --color-blue-800: #085dc5;
-  --color-blue-900: #0d519b;
-  --color-blue-950: #0e315d;
+/* One sheet divided by thin lines, neutrals only. Colour comes from the product screens, and every
+   mark is a square, like the logo. The colours turn over in .dark by themselves, without dark: */
+@theme {
+  --font-sans: "Archivo", Helvetica, Arial, sans-serif;
+  --font-app: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-*: initial;
+  --color-paper: #f5f4f1;
+  --color-raise: #ecebe6;
+  --color-face: #fbfaf8;
+  --color-hover: #e5e3dc;
+  --color-press: #d8d6cd;
+  --color-ink: #111110;
+  --color-soft: #45433e;
+  --color-graphite: #5f5d56;
+  --color-rule: #d2d0c7;
+  --color-edge: #a5a298;
+  --color-device: #dddbd3;
+  --color-bezel: #0b0b0a;
+  --color-white: #ffffff;
+
+  /* OrderPoint's own colours, only inside its screens */
+  --color-app: #fcfcfc;
+  --color-app-card: #ffffff;
+  --color-app-line: #e4e4e7;
+  --color-app-ink: #0a0a0a;
+  --color-app-soft: #52525b;
+  --color-app-faint: #a1a1aa;
+  --color-app-main: #000000;
+  --color-app-on: #ffffff;
+  --color-app-hover: #333333;
+  --color-app-pick: #f4f4f5;
+  --color-app-tile: #e9e9eb;
+  --color-app-amber: #f59300;
+  --color-app-amber-soft: #fff8ec;
+  --color-app-green: #00a844;
+  --color-app-green-soft: #edfbf2;
+  --color-app-blue: #2196f3;
+  --color-app-blue-soft: #e4f2fe;
+  --color-app-red: #d9363e;
+  --color-app-red-soft: #fdf0f0;
+
+  --text-*: initial;
+  --text-2xs: 13px;
+  --text-2xs--line-height: 1.3;
+  --text-xs: 14px;
+  --text-xs--line-height: 1.3;
+  --text-sm: 15px;
+  --text-sm--line-height: 1.4;
+  --text-base: 16px;
+  --text-base--line-height: 1.5;
+  --text-lead: clamp(17px, 1.4vw, 20px);
+  --text-lead--line-height: 1.58;
+  --text-lg: clamp(18px, 1.5vw, 21px);
+  --text-lg--line-height: 1.3;
+  --text-lg--letter-spacing: -0.012em;
+  --text-xl: clamp(22px, 1.95vw, 28px);
+  --text-xl--line-height: 1.14;
+  --text-xl--letter-spacing: -0.024em;
+  --text-2xl: clamp(25px, 2.7vw, 40px);
+  --text-2xl--line-height: 1.14;
+  --text-2xl--letter-spacing: -0.036em;
+  --text-3xl: clamp(32px, 4vw, 58px);
+  --text-3xl--line-height: 1.03;
+  --text-3xl--letter-spacing: -0.036em;
+  --text-4xl: clamp(min(38px, 11.3vw), 5.6vw, 84px);
+  --text-4xl--line-height: 0.99;
+  --text-4xl--letter-spacing: -0.042em;
+  --text-figure: clamp(32px, 3.2vw, 46px);
+  --text-figure--line-height: 1.05;
+  --text-figure--letter-spacing: -0.036em;
+
+  --tracking-*: initial;
+  --tracking-snug: -0.012em;
+  --tracking-tight: -0.024em;
+  --tracking-tighter: -0.036em;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 60rem;
+  --breakpoint-xl: 77.5rem;
+
+  /* --hair is one line of the screen, whatever its density. index.html sets it. */
+  --spacing-hair: var(--hair);
+  --spacing-pad: clamp(18px, 2.25vw, 36px);
+  --spacing-margin: clamp(10px, 1.7vw, 28px);
+  --spacing-section: clamp(56px, 7.4vw, 108px);
+  --spacing-header: 64px;
+
+  --ease-frame: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-border-width: var(--hair);
+  --default-transition-duration: 140ms;
+  --default-transition-timing-function: linear;
+
+  --animate-blink: blink 1.6s steps(1) infinite;
+  --animate-blink-twice: blink 420ms steps(1) 2;
+  --animate-write: write 200ms linear backwards;
+  --animate-sign: write 520ms var(--ease-frame) backwards;
+  --animate-stamp: stamp 200ms var(--ease-frame) 380ms backwards;
+  --animate-run: run linear both;
+  --animate-tap: tap 620ms ease both;
+  --animate-pop: pop 550ms var(--ease-out);
+  --animate-arrive: arrive 700ms var(--ease-out);
+  --animate-pass: pass 5.2s linear infinite backwards;
+  --animate-stack: stack 5.2s var(--ease-frame) infinite backwards;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  /* The line over what is shown, until the next one takes its turn */
+  @keyframes run {
+    from {
+      scale: 0 1;
+    }
+  }
+  /* A finger on a screen */
+  @keyframes tap {
+    from {
+      opacity: 0;
+      scale: 1.7;
+    }
+    45% {
+      opacity: 1;
+      scale: 1;
+    }
+    68% {
+      opacity: 1;
+      scale: 0.78;
+    }
+    to {
+      opacity: 0;
+      scale: 1.15;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.4;
+      rotate: -16deg;
+    }
+  }
+  /* A new order in the bar's queue */
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      scale: 0.96;
+      translate: 0 46px;
+    }
+  }
+  /* Something goes through a stack of plates, one after the other */
+  @keyframes pass {
+    0%,
+    4% {
+      fill: var(--color-paper);
+      stroke: var(--color-graphite);
+    }
+    8% {
+      fill: var(--color-ink);
+      stroke: var(--color-paper);
+    }
+  }
+  /* The plates are put on each other. Each of them has its own --place. */
+  @keyframes stack {
+    0% {
+      opacity: 0;
+      translate: 0 calc(var(--place) - 23px);
+    }
+    11%,
+    100% {
+      opacity: 1;
+      translate: 0 var(--place);
+    }
+  }
+  /* A line of the logo or of a signature, drawn from its beginning */
+  @keyframes write {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  /* A seal comes down */
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      scale: 1.7;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --hair: 1px;
+    color-scheme: light;
+  }
+
+  .dark {
+    --color-paper: #111110;
+    --color-raise: #181816;
+    --color-face: #1f1e1b;
+    --color-hover: #23221f;
+    --color-press: #302f2b;
+    --color-ink: #f5f4f1;
+    --color-soft: #bab7ae;
+    --color-graphite: #99968d;
+    --color-rule: #302f2b;
+    --color-edge: #55534c;
+    --color-device: #1c1b19;
+    --color-app: #000000;
+    --color-app-card: #0a0a0a;
+    --color-app-line: #27272a;
+    --color-app-ink: #fafafa;
+    --color-app-soft: #a1a1aa;
+    --color-app-faint: #52525b;
+    --color-app-main: #ffffff;
+    --color-app-on: #000000;
+    --color-app-hover: #cccccc;
+    --color-app-pick: #18181b;
+    --color-app-tile: #2f2f32;
+    --color-app-amber: #ffab1a;
+    --color-app-amber-soft: #241a06;
+    --color-app-green: #17c08a;
+    --color-app-green-soft: #07241a;
+    --color-app-blue: #3b9eff;
+    --color-app-blue-soft: #101c28;
+    --color-app-red: #ff5c62;
+    --color-app-red-soft: #2a0f10;
+    color-scheme: dark;
+  }
+
+  html {
+    /* What gets the focus stops a little under the header, a section right at its line */
+    scroll-padding-top: calc(var(--spacing-header) + 16px);
+    background: var(--color-paper);
+    scrollbar-color: var(--color-edge) var(--color-paper);
+    /* Its room is kept from the first frame, so nothing shifts as the page fills */
+    scrollbar-gutter: stable;
+  }
+
+  html[data-locked] {
+    overflow: hidden;
+  }
+
+  body {
+    overflow-x: clip;
+    font-size: 17px;
+    line-height: 1.58;
+    color: var(--color-ink);
+  }
+
+  b,
+  strong {
+    font-weight: 500;
+  }
+
+  /* No word is left alone on a last line */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* The pause button stops what moves on its own. What answers the visitor goes on. */
+  [data-motion="paused"] {
+    --animate-blink: none;
+    --animate-pass: none;
+    --animate-stack: none;
+  }
+
+  /* Where the system asks for less motion, everything is at its end at once */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-delay: 0s !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- The frame: cells lie one hairline apart and both draw the line between them ---------- */
+@utility sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--hair);
+  width: calc(100% - 2 * var(--spacing-margin));
+  max-width: 1760px;
+  margin-inline: auto;
+}
+
+@utility cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hair);
+}
+
+@utility cell {
+  position: relative;
+  min-width: 0;
+  outline: var(--hair) solid var(--color-rule);
+}
+
+/* A section. The line over it crosses the whole window. */
+@utility band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hair);
+  scroll-margin-top: calc(var(--hair) - 16px);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--hair));
+    left: calc(50% - 50vw);
+    width: 100vw;
+    border-top: var(--hair) solid var(--color-rule);
+    pointer-events: none;
+  }
+}
+
+/* ---------- What can be pressed answers the pointer, and nothing else does ---------- */
+/* A cell takes a tone, and a line runs along its edge: in from the left, out to the right */
+@utility act {
+  position: relative;
+  transition:
+    background-color 140ms linear,
+    color 140ms linear;
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc(-1 * var(--hair));
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 240ms var(--ease-frame);
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline-offset: -5px;
+  }
+
+  /* What is already shown, or is off, has nothing to answer */
+  &:not([aria-selected="true"], [aria-disabled="true"], :disabled) {
+    &:active {
+      background: var(--color-press);
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:active) {
+        background: var(--color-hover);
+      }
+
+      &:hover::after {
+        transform: none;
+        transform-origin: left;
+      }
+    }
+  }
+}
+
+/* ---------- Splash: one line writes the logo, opens into its square, and the page opens along it.
+   It is in index.html, so it moves from the first frame on. SplashService ends it. ---------- */
+#splash {
+  --d: clamp(128px, min(32vw, 26vh), 192px);
+  --x: 50%;
+  --y: 48%;
+  /* The letters stand on this line */
+  --line: calc(48% + var(--d) * 0.28125);
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: clip;
+  pointer-events: none;
+
+  [data-splash="done"] & {
+    display: none;
+  }
+
+  /* The two halves of the page's cover */
+  .above,
+  .below {
+    position: absolute;
+    inset-inline: 0;
+    background: var(--color-paper);
+  }
+  .above {
+    top: 0;
+    height: var(--line);
+    border-bottom: var(--hair) solid transparent;
+  }
+  .below {
+    top: var(--line);
+    bottom: 0;
+  }
+
+  /* The line to the logo, and on from it */
+  .to,
+  .on {
+    position: absolute;
+    top: var(--line);
+    border-top: 1.5px solid var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .to {
+    left: 0;
+    width: calc(var(--x) - var(--d) * 0.297);
+  }
+  .on {
+    left: calc(var(--x) + var(--d) * 0.1406);
+    right: 0;
+  }
+
+  .mark {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--d);
+    height: var(--d);
+    translate: -50% -50%;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .letters path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+  }
+  /* The finished logo, shut along the line */
+  .whole {
+    clip-path: inset(78.125% 0 21.875%);
+    stroke: var(--color-paper);
+  }
+  .whole path:first-child {
+    fill: var(--color-ink);
+    stroke: none;
+  }
+
+  /* --early is the time the first line has had before the rest was ready */
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-splash=""], [data-splash="play"]) & .to {
+      animation: splash-line 480ms cubic-bezier(0.5, 0, 0.3, 1) both;
+    }
+  }
+  [data-splash="play"] & .on {
+    animation: splash-line 460ms cubic-bezier(0.5, 0, 0.3, 1)
+      calc(1160ms - var(--early, 0ms)) both;
+  }
+  [data-splash="play"] & .letters path {
+    animation: splash-write var(--time) linear
+      calc(var(--at) - var(--early, 0ms)) both;
+  }
+  [data-splash="play"] & .whole {
+    animation: splash-open 420ms cubic-bezier(0.5, 0, 0.1, 1)
+      calc(1200ms - var(--early, 0ms)) both;
+  }
+
+  /* The halves go to the header's line and the hero's lower one, the logo to where the lines meet */
+  [data-splash="out"] & {
+    .to,
+    .on {
+      transform: none;
+      opacity: 0;
+      translate: 0 calc(var(--logo-y) - var(--line));
+      transition:
+        translate 780ms var(--ease-frame),
+        opacity 300ms linear 120ms;
+    }
+    .letters path {
+      stroke-dashoffset: 0;
+    }
+    .whole {
+      clip-path: none;
+    }
+    .above,
+    .below {
+      opacity: 0;
+      transition:
+        translate 780ms var(--ease-frame),
+        opacity 220ms linear 700ms;
+    }
+    .above {
+      translate: 0 calc(var(--top) - var(--line));
+      border-color: var(--color-rule);
+    }
+    .below {
+      translate: 0 calc(var(--bottom) - var(--line));
+    }
+    .mark {
+      transform: translate(
+          calc(var(--logo-x) - var(--x)),
+          calc(var(--logo-y) - var(--y))
+        )
+        scale(var(--logo-size));
+      transition: transform 780ms var(--ease-frame);
+    }
+  }
+}
+
+@keyframes splash-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes splash-write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes splash-open {
+  to {
+    clip-path: inset(0);
+  }
 }

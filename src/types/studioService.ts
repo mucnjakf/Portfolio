@@ -1,5 +1,6 @@
 export type StudioService = {
-  icon: string;
+  /* Its drawing */
+  id: "product" | "software" | "modernization" | "strategy";
   title: string;
   description: string;
 };

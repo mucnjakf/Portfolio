@@ -1,159 +1,143 @@
-import IconButtonSecondary from "../button/IconButtonSecondary.tsx";
-import NavLink from "./NavLink.tsx";
-import ButtonPrimary from "../button/ButtonPrimary.tsx";
-import {
-  LuDownload,
-  LuMoon,
-  LuSun,
-  LuMenu,
-  LuX,
-  LuBuilding2,
-  LuLayoutTemplate,
-  LuCode,
-  LuBriefcase,
-  LuLibrary,
-} from "react-icons/lu";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LuArrowUpRight, LuSearch } from "react-icons/lu";
+import LineIcon from "../display/LineIcon.tsx";
+import HeaderCell from "./HeaderCell.tsx";
 import NavBrand from "./NavBrand.tsx";
-import ScrollReveal from "../animation/ScrollReveal.tsx";
+import NavLinks from "./NavLinks.tsx";
+import NavMenu from "./NavMenu.tsx";
+import PageLink from "./PageLink.tsx";
+import ThemeToggle from "./ThemeToggle.tsx";
+import { useMediaQuery } from "../../hooks/useMediaQuery.ts";
+import { useReading } from "../../hooks/useReading.ts";
+import { useScrollLock } from "../../hooks/useScrollLock.ts";
+import { DataService } from "../../services/dataService.tsx";
 
-const NavItems = [
-  { label: "Studio", href: "studio", icon: LuBuilding2 },
-  { label: "Projects", href: "projects", icon: LuLayoutTemplate },
-  { label: "Skills", href: "skills", icon: LuCode },
-  { label: "Contracts", href: "contracts", icon: LuBriefcase },
-  { label: "Education", href: "education", icon: LuLibrary },
-];
+const Sections = DataService.getSections().map((section) => section.id);
+const SearchKeys = /Mac/.test(navigator.userAgent) ? "⌘ K" : "Ctrl K";
 
-function NavBar() {
-  const [activeSection, setActiveSection] = useState("");
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+// The header stands on its line, so what is pointed at is marked below, not above
+const LineBelow =
+  "after:top-auto after:-bottom-hair focus-visible:-outline-offset-6";
 
-  // index.html resolves the initial theme (saved choice or system preference)
-  const [isDarkMode, setIsDarkMode] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
+function NavBar({ onSearch }: { onSearch: () => void }) {
+  const { resume } = DataService.getProfile();
+  const isWide = useMediaQuery("(min-width: 60rem)");
+  const [isMenuAsked, setIsMenuAsked] = useState(false);
+  const isMenuOpen = isMenuAsked && !isWide;
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // The closing section has no link of its own
+  const passed = useReading([...Sections, "contact"]);
+  const reading = passed === "contact" ? "" : passed;
+
+  useScrollLock(isMenuOpen);
 
   useEffect(() => {
-    const root = document.documentElement;
-
-    if (isDarkMode) {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
+    if (!isMenuOpen) {
+      return;
     }
-  }, [isDarkMode]);
 
-  // Only an explicit toggle is saved, so visitors keep following their system theme until they choose one
-  const toggleTheme = () => {
-    localStorage.setItem("theme", isDarkMode ? "light" : "dark");
-    setIsDarkMode(!isDarkMode);
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ["profile", ...NavItems.map((item) => item.href)];
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section) {
-          if (section.getBoundingClientRect().top <= 120) {
-            setActiveSection(sections[i]);
-            break;
-          }
-        }
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuAsked(false);
+        menuButton.current?.focus();
+      }
+    };
+    // It also closes when the focus goes on to the page behind it
+    const leave = (event: FocusEvent) => {
+      if (!header.current?.contains(event.target as Node)) {
+        setIsMenuAsked(false);
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("keydown", close);
+    document.addEventListener("focusin", leave);
 
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("keydown", close);
+      document.removeEventListener("focusin", leave);
+    };
+  }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-50 flex justify-center border-b border-b-zinc-200 bg-zinc-50/10 backdrop-blur-md dark:border-b-zinc-800 dark:bg-zinc-950/10">
-      <ScrollReveal className="flex w-full justify-center">
-        <div className="flex w-full max-w-[1300px] flex-col px-4 py-2 min-[650px]:px-10">
-          <div className="flex w-full items-center justify-between">
-            <div className="flex content-center items-center">
-              <NavBrand className="me-8" />
+    <header
+      ref={header}
+      className="sticky top-0 z-20 mb-hair bg-paper after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:border-t after:border-rule"
+    >
+      <div className="sheet">
+        <div className="cells h-header grid-cols-[minmax(0,1fr)_auto_auto] grid-rows-[100%] lg:grid-cols-[auto_minmax(0,1fr)_min(66vw-546px,220px)_auto_auto]">
+          <HeaderCell>
+            <NavBrand />
+          </HeaderCell>
 
-              <nav aria-label="Main" className="hidden md:flex">
-                {NavItems.map((item) => (
-                  <NavLink
-                    key={item.href}
-                    label={item.label}
-                    href={item.href}
-                    icon={item.icon}
-                    isActive={activeSection === item.href}
-                  />
-                ))}
-              </nav>
-            </div>
+          <HeaderCell className="hidden lg:block">
+            <NavLinks reading={reading} className="h-full" />
+          </HeaderCell>
 
-            <div className="flex gap-2">
-              <ButtonPrimary
-                text="Resume"
-                icon={LuDownload}
-                className="px-2.5 py-2 text-xs"
-                href={`${import.meta.env.BASE_URL}Filip_Mucnjak_Resume.pdf`}
-                download="Filip_Mucnjak_Resume.pdf"
+          <HeaderCell className="lg:@container">
+            <button
+              type="button"
+              onClick={onSearch}
+              aria-label={`Search, ${SearchKeys}`}
+              aria-keyshortcuts="Control+K Meta+K"
+              className={`group act flex h-full w-full min-w-header items-center justify-center gap-2.5 text-sm font-medium text-graphite hover:text-ink max-[21.5rem]:min-w-13 lg:min-w-0 @min-[118px]:justify-start @min-[118px]:px-[clamp(14px,14cqw-4px,24px)] ${LineBelow}`}
+            >
+              <LineIcon
+                icon={LuSearch}
+                className="group-hover:-translate-y-0.5"
               />
+              <span className="hidden @min-[118px]:inline">Search</span>
+              <kbd className="ml-auto hidden min-w-11 py-[5px] text-center font-sans text-[12px] leading-[1.2] font-normal outline outline-(length:--hair) outline-rule transition-[outline-color] group-hover:outline-ink @min-[190px]:inline-block">
+                {SearchKeys}
+              </kbd>
+            </button>
+          </HeaderCell>
 
-              <IconButtonSecondary
-                icon={isDarkMode ? LuSun : LuMoon}
-                label={
-                  isDarkMode ? "Switch to light mode" : "Switch to dark mode"
-                }
-                onClick={toggleTheme}
-                className="px-2"
+          <HeaderCell className="hidden lg:block">
+            <PageLink
+              href={resume}
+              className={`group act flex h-full items-center gap-2.5 px-[clamp(14px,1.6vw,24px)] text-sm font-medium ${LineBelow}`}
+            >
+              Resume
+              <LineIcon icon={LuArrowUpRight} move="out" />
+            </PageLink>
+          </HeaderCell>
+
+          <HeaderCell className="hidden place-items-center px-3 lg:grid">
+            <ThemeToggle />
+          </HeaderCell>
+
+          <HeaderCell className="lg:hidden">
+            <button
+              ref={menuButton}
+              type="button"
+              onClick={() => setIsMenuAsked(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close the menu" : "Menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="menu"
+              className={`group act grid h-full w-full min-w-header place-items-center max-[21.5rem]:min-w-13 ${LineBelow}`}
+            >
+              {/* Two lines that cross into the closing mark */}
+              <span
+                className={`relative h-2.5 w-6 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-ink before:transition-transform before:duration-240 before:ease-frame after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-ink after:transition-transform after:duration-240 after:ease-frame ${
+                  isMenuOpen
+                    ? "before:translate-y-1 before:rotate-45 after:-translate-y-1 after:-rotate-45"
+                    : "group-hover:before:-translate-y-0.5 group-hover:after:translate-y-0.5"
+                }`}
               />
-
-              <div className="md:hidden">
-                <IconButtonSecondary
-                  icon={isMenuOpen ? LuX : LuMenu}
-                  label={isMenuOpen ? "Close menu" : "Open menu"}
-                  ariaExpanded={isMenuOpen}
-                  ariaControls="mobile-menu"
-                  onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="px-2 py-2"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div
-            id="mobile-menu"
-            inert={!isMenuOpen}
-            className={`grid transition-all duration-300 ease-in-out md:hidden ${
-              isMenuOpen
-                ? "mt-2 grid-rows-[1fr] opacity-100"
-                : "mt-0 grid-rows-[0fr] opacity-0"
-            }`}
-          >
-            <div className="overflow-hidden">
-              <nav
-                aria-label="Main"
-                className="flex flex-col border-t border-zinc-200 pt-2 pb-2 dark:border-zinc-800"
-              >
-                {NavItems.map((item) => (
-                  <NavLink
-                    key={item.href}
-                    label={item.label}
-                    href={item.href}
-                    icon={item.icon}
-                    isActive={activeSection === item.href}
-                    isMobile={true}
-                    onClick={() => setIsMenuOpen(false)}
-                  />
-                ))}
-              </nav>
-            </div>
-          </div>
+            </button>
+          </HeaderCell>
         </div>
-      </ScrollReveal>
+      </div>
+
+      {isMenuOpen && (
+        <NavMenu
+          id="menu"
+          reading={reading}
+          onLeave={() => setIsMenuAsked(false)}
+        />
+      )}
     </header>
   );
 }

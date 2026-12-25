@@ -1,129 +1,67 @@
-import Subtitle from "../typography/Subtitle.tsx";
-import Divider from "../display/Divider.tsx";
+import { useRef } from "react";
+import type { CSSProperties } from "react";
+import EducationCertificate from "./EducationCertificate.tsx";
+import EducationClimb from "./EducationClimb.tsx";
+import EducationSchool from "./EducationSchool.tsx";
+import SectionHead from "../typography/SectionHead.tsx";
+import { useStory } from "../../hooks/useStory.ts";
 import { DataService } from "../../services/dataService.tsx";
-import { LuBadgeCheck, LuExternalLink } from "react-icons/lu";
-import ScrollReveal from "../animation/ScrollReveal.tsx";
 
-import AlgebraLogo from "../../assets/education/algebra.jpg";
-import FbMesLogo from "../../assets/education/fbmes.jpg";
+const Schools = DataService.getEducation();
+const Ranges = Schools.map((school) => school.dateRange).reverse();
+const Certificates = DataService.getCertificates();
 
-const SchoolMap = {
-  Algebra: AlgebraLogo,
-  Fran: FbMesLogo,
-};
+// Seconds. They are signed one after the other, stay that way for a while, and are blank again.
+const Moments = [...Certificates.map(() => 1.3), 6, 1.2];
+const Signed = Certificates.length;
 
 function EducationSection() {
-  const education = DataService.getEducation();
-  const certificates = DataService.getCertificates();
+  const papers = useRef<HTMLDivElement>(null);
+  const moment = useStory(papers, Moments, { first: 0.8, rest: Signed });
 
   return (
-    <section className="w-full border-b border-b-zinc-200 bg-zinc-100/60 dark:border-b-zinc-800 dark:bg-zinc-900/60">
-      <div className="mx-auto max-w-[1300px] px-4 py-10 min-[650px]:p-10">
-        <div className="flex flex-col gap-2">
-          <Subtitle
-            text="Education"
-            id="education"
-            description="Academic background and professional certifications."
+    <section id="education" aria-labelledby="education-title" className="band">
+      <SectionHead
+        id="education-title"
+        title="Education"
+        description="Academic background and professional certifications."
+      />
+
+      {/* The newest school comes first, and on wide screens it is the highest step on the right.
+          The sheet's own sides go on beside the steps, so the line climbs from one to the other. */}
+      <div
+        style={
+          {
+            "--columns": `repeat(${Schools.length}, minmax(0, 1fr))`,
+            "--rows": `repeat(${Schools.length - 1}, var(--step)) auto`,
+          } as CSSProperties
+        }
+        className="relative cells before:pointer-events-none before:absolute before:-inset-x-hair before:inset-y-0 before:border-x before:border-rule lg:grid-cols-(--columns) lg:grid-rows-(--rows) lg:pt-8 lg:[--step:clamp(44px,4.4vw,68px)]"
+      >
+        <EducationClimb ranges={Ranges} />
+        {Schools.map((school, index) => (
+          <EducationSchool
+            key={school.degree}
+            school={school}
+            area={`${index + 1} / ${Schools.length - index} / ${Schools.length + 1}`}
           />
+        ))}
+      </div>
 
-          <Divider className="mb-10" />
-        </div>
+      <SectionHead
+        isPart
+        title="Certificates"
+        description="Microsoft Technology Associate exams in software development, databases and the web."
+      />
 
-        <div className="relative ml-6 flex flex-col gap-y-6 border-l border-zinc-400 dark:border-zinc-600">
-          <div className="absolute top-0 -left-1.5 h-3 w-3 rounded-full bg-zinc-400 dark:bg-zinc-600" />
-          {education.map((edu, index) => {
-            const schoolKey = (
-              Object.keys(SchoolMap) as Array<keyof typeof SchoolMap>
-            ).find((key) => edu.institution.startsWith(key));
-
-            const schoolLogo = schoolKey ? SchoolMap[schoolKey] : null;
-
-            return (
-              <ScrollReveal key={edu.degree}>
-                <div className="relative pl-10">
-                  <div className="absolute top-0 -left-6 flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-zinc-400 bg-zinc-100 dark:border-zinc-600">
-                    {schoolLogo ? (
-                      <img
-                        src={schoolLogo}
-                        alt={`${edu.institution} logo`}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      "X"
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold text-zinc-950 dark:text-zinc-100">
-                      {edu.degree}
-                    </h3>
-                    <p className="mt-1 text-xs tracking-wide text-zinc-600 uppercase">
-                      {edu.dateRange}
-                    </p>
-                    <p className="mt-3 text-sm text-zinc-700 dark:text-zinc-400">
-                      {edu.institution}
-                    </p>
-                    <p className="mt-3 text-sm text-zinc-700 dark:text-zinc-400">
-                      {edu.description}
-                    </p>
-                  </div>
-
-                  <div className="col-span-3 mt-6">
-                    {index < education.length - 1 && <Divider />}
-                  </div>
-                </div>
-              </ScrollReveal>
-            );
-          })}
-
-          <div className="absolute bottom-0 -left-1.5 h-3 w-3 rounded-full bg-zinc-400 dark:bg-zinc-600" />
-        </div>
-
-        <Divider className="my-7" />
-
-        <h3 className="mb-3 text-lg font-bold text-zinc-950 dark:text-zinc-200">
-          Certificates
-        </h3>
-
-        {certificates.map((certificate) => (
-          <ScrollReveal key={certificate.name}>
-            <a
-              href={certificate.link}
-              target="_blank"
-              rel="noreferrer"
-              className="mb-3 flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-zinc-300 bg-zinc-100 p-3 transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 min-[650px]:p-2 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:outline-blue-600"
-            >
-              <div className="flex items-center gap-3 min-[650px]:gap-2">
-                <LuBadgeCheck
-                  size={20}
-                  className="shrink-0 text-blue-700 dark:text-blue-600"
-                  aria-hidden="true"
-                />
-
-                <div className="flex flex-col min-[650px]:flex-row min-[650px]:items-center">
-                  <span className="text-sm font-semibold text-blue-700 dark:text-blue-600">
-                    {certificate.name}
-                  </span>
-
-                  <span
-                    className="hidden px-1 text-xs font-medium text-zinc-700 min-[650px]:inline dark:text-zinc-400"
-                    aria-hidden="true"
-                  >
-                    ·
-                  </span>
-
-                  <span className="text-xs font-medium text-zinc-700 dark:text-zinc-400">
-                    {certificate.issuer}
-                  </span>
-                </div>
-              </div>
-
-              <LuExternalLink
-                className="mr-1 shrink-0 text-zinc-700 min-[650px]:mr-3 dark:text-zinc-400"
-                aria-hidden="true"
-              />
-            </a>
-          </ScrollReveal>
+      <div ref={papers} className="cells lg:grid-cols-3">
+        {Certificates.map((certificate, index) => (
+          <div key={certificate.name} className="cell">
+            <EducationCertificate
+              certificate={certificate}
+              isSigned={moment >= index && moment <= Signed}
+            />
+          </div>
         ))}
       </div>
     </section>

@@ -6,15 +6,15 @@ What the portfolio covers, what it deliberately leaves out, and the assumptions 
 
 | Area | What is covered |
 | --- | --- |
-| Introduction | Portrait, name, role, a short introduction, an "Available for hire" badge, three highlight numbers |
-| Contact | Phone, email, the Minimalist studio, LinkedIn and GitHub, as icon links in the hero and the footer |
-| Studio | The Minimalist studio: what it does, its services, its six-step process, links to its site and contact page |
-| Projects | Personal projects with a status (completed or in development), a tech stack, a GitHub link and a single showcase image or a gallery of slides |
-| Skills | Technologies, tools and practices in six areas, with the core ones highlighted |
-| Contracts | Companies Filip worked with and the projects done for each, with dates, descriptions and tech stacks |
+| Introduction | Name, role, a short introduction, an order that runs through the four layers of a system, three highlight numbers, "Available for hire" |
+| Projects | OrderPoint as a working model with figures and links, and smaller projects with a drawing, a tech stack and a GitHub link |
+| Studio | The Minimalist studio: what it does, its services, its six-step process, three things it has built, a link to its contact page |
+| Skills | Technologies, tools and practices in six areas, with the core ones marked and the work each was used in |
+| Contracts | Companies Filip worked with and the projects done for each, with dates, descriptions, tech stacks and a chart of the years |
 | Education | Degrees with schools and dates, and certificates linking to their verification pages |
-| Resume | The resume PDF, downloaded from the navigation bar |
-| Theme | Light and dark, following the system until the visitor chooses |
+| Contact | Email, phone, resume, the studio, LinkedIn and GitHub |
+| Search | Everything on the page, and a few actions |
+| Theme and motion | Light and dark, following the system until the visitor chooses; a pause button for all motion |
 | Sharing | A title, description and link preview image for search engines and social networks |
 
 ## Out of scope
@@ -23,8 +23,9 @@ These were left out on purpose:
 
 - **A backend or CMS.** All content is in JSON files in the repository; changing it means editing a file and deploying again.
 - **More than one page.** There is no router: navigation scrolls to sections of a single page.
-- **A contact form.** Visitors use the email, phone or LinkedIn links instead.
-- **A blog, analytics or cookies.** The site stores only the visitor's theme choice in their browser.
+- **A contact form.** Visitors use the email, phone or LinkedIn links, or the studio's contact page.
+- **A blog, analytics or cookies.** The browser keeps the visitor's theme choice, and the reading place until the tab is closed.
+- **Real data in the models.** OrderPoint and the drawings run on made-up orders, bills and workouts.
 - **Other languages.** The content is in English.
 - **Automatic deploys.** Pushing to `main` never publishes; a deploy is started by hand (see [Deployment](Deployment)).
 - **Automated tests.** Quality is kept with the TypeScript type check (part of the build), oxlint and Prettier.

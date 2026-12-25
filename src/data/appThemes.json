@@ -1,0 +1,50 @@
+[
+  {
+    "id": "default",
+    "name": "Default",
+    "background": "#050506",
+    "accent": "#2a62f0"
+  },
+  {
+    "id": "mono",
+    "name": "Mono",
+    "background": "#000000",
+    "accent": "#ededed"
+  },
+  {
+    "id": "emerald",
+    "name": "Emerald",
+    "background": "#121212",
+    "accent": "#3ecf8e"
+  },
+  {
+    "id": "smoke",
+    "name": "Smoke",
+    "background": "#000000",
+    "accent": "#0975e3"
+  },
+  {
+    "id": "paper",
+    "name": "Paper",
+    "background": "#ffffff",
+    "accent": "#0a0a0a"
+  },
+  {
+    "id": "fjord",
+    "name": "Fjord",
+    "background": "#eceff4",
+    "accent": "#4c6a92"
+  },
+  {
+    "id": "latte",
+    "name": "Latte",
+    "background": "#faf9f5",
+    "accent": "#b5532f"
+  },
+  {
+    "id": "frost",
+    "name": "Frost",
+    "background": "#f2f2f7",
+    "accent": "#0066d6"
+  }
+]

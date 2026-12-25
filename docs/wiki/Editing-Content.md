@@ -4,59 +4,58 @@ Step-by-step recipes for the usual changes. Field details are on [Content model]
 
 ## Change a text, link or list
 
-Edit the field in the matching file in `src/data`. Lists show in the order of the file.
+Edit the field in the matching file in `src/data`. Lists show in the order of the file. The titles of the sections and the words on buttons are in the components.
 
-## Add a project with one image
+## Add a project
 
-1. Add an entry to `projects.json`: `name` (exactly the GitHub repository name), `brow`, `status` (`completed` or `in-development`), `description`, `techStack`.
-2. Make its showcase: a mockup `design/showcase/<name>.html` with screenshots in `design/showcase/screens/`, then `python design/showcase/render.py <name>` ([Showcase images](Showcase-Images)).
-3. In `src/components/projects/ProjectInfo.tsx`, import `src/assets/projects/<name>/showcase-light.webp` and `showcase-dark.webp` and add them to `ProjectMap`:
+1. Add an entry to `otherProjects.json`: `name` (exactly the GitHub repository name), `brow`, `year`, `description`, `techStack`.
+2. Give it a drawing ([Project drawings](Project-Drawings#adding-one)): a component in `src/components/scenes`, registered in `SceneMap` in `ProjectScene.tsx`. Until then its name stands in the frame.
 
-   ```ts
-   NewProject: { showcase: { light: NewProjectLight, dark: NewProjectDark } },
-   ```
+The search and the skills take the project in by themselves.
 
-Projects alternate sides automatically.
+## Change OrderPoint
 
-## Add a project with a gallery
+Its texts, figures, tech stack and slides are in `projects.json`, and what its models show is in `orderDemo.json`. New screenshots and slides are described on [OrderPoint demo](OrderPoint-Demo#changing-it).
 
-1. Add the project to `projects.json` with a `gallery`: one `{ "id", "title", "caption" }` per slide.
-2. Make one mockup per slide, `design/showcase/<name>-<slide>.html`, add the slide ids under `SLIDES` in `render.py` and render.
-3. Import every `<slide>-light.webp` and `<slide>-dark.webp` and add them to `ProjectMap` under the project's name, keyed by slide id.
+## Add a company or a contract
 
-See [Project gallery](Project-Gallery).
-
-## Add a company or a project done for one
-
-1. Add the company to `experience.json` (newest first), or a project to its `projects` list.
-2. For a new company, add its logo as `src/assets/companies/<name>.jpg`, import it in `ExperienceSection.tsx` and add it to `CompanyMap` under the exact company name.
+1. Add the company to `experience.json` (newest first), or a contract to its `projects` list.
+2. Write `dateRange` like `"Oct 2025 - May 2026"` or `"Jun 2026 - Present"`; the chart is drawn from it.
+3. For a new company, add its logo as `src/assets/companies/<name>.jpg`, import it in `ExperienceSection.tsx` and add it to `CompanyMap` under the exact company name.
 
 ## Add a degree or a certificate
 
-- **Degree:** add it to `education.json`. For a new school, add the logo under `src/assets/education/`, import it in `EducationSection.tsx` and add it to `SchoolMap` under the first word of the institution's name.
+- **Degree:** add it to `education.json`, newest first, with a `dateRange` that starts with a year. For a new school, add the logo under `src/assets/education/`, import it in `EducationSchool.tsx` and add it to `SchoolMap` under the first word of the institution's name.
 - **Certificate:** add `name`, `issuer` and `link` to `certificates.json`.
 
 ## Add a skill or a skill area
 
-- **Skill:** add `{ "name", "highlight" }` to a section in `skills.json`; `highlight: true` makes it blue.
-- **Area:** add a category with its `icon` and `sections`. A new icon name also needs an import and an `IconMap` entry in `SkillsSection.tsx`.
+- **Skill:** add `{ "name", "highlight" }` to a section in `skills.json`; `highlight: true` marks it as a core skill. It gets a number as soon as a contract or project has the same name in its `techStack`. When the tech stack doesn't name it, say what shows it in [`skillLinks.json`](Content-Model#skilllinksjson--skilllink).
+- **Area:** add a category with its `sections`. Leave the first four where they are: they are the hero's layers.
 
 ## Change the studio
 
-Everything is in `studio.json`. A service with a new icon also needs the icon in `StudioSection.tsx`'s `IconMap`.
+Everything is in `studio.json`. A new service needs a drawing in `DrawingMap` (`ServiceStage.tsx`), and a new work needs a model or a recording in `ModelMap` (`StudioWorks.tsx`), both under the `id` of the entry.
+
+## Change the highlights
+
+The three numbers are in `profile.json`, and the drawings beside them follow: "7+" draws seven years.
 
 ## Replace the resume
 
-Overwrite `public/Filip_Mucnjak_Resume.pdf`, keeping the name; the Resume button downloads that file.
+Overwrite `public/Filip_Mucnjak_Resume.pdf`, keeping the name. With another name, change `resume` in `profile.json` too.
 
 ## Replace the portrait
 
-Save a square image as `src/assets/portrait.webp`, 288 × 288 (twice the 144 px it is shown at), centred on the face. Then render the link preview again, since it uses the same file.
+Save it as `src/assets/portrait.webp`, 1200 × 1260 pixels. It fills its frame from the upper edge down, so leave little space above the head and nothing important at the sides.
 
 ## Update the link preview image
 
-Edit `design/showcase/og.html` and run `python design/showcase/render.py og`. It writes `public/og-image.png` ([Showcase images](Showcase-Images#link-preview-image)).
+1. Edit `design/share/share.html`. Open it in a browser to see it.
+2. Run `node design/share/render.mjs`. It writes `public/og-image.png`, and the touch icon from `icon.html`. It needs Microsoft Edge, or the path to Chrome in `BROWSER`.
 
-## Add a section to the navigation
+## Add a section
 
-Give the section's `Subtitle` an `id` and add `{ label, href: "<id>", icon }` to `NavItems` in `NavBar.tsx`. The id is both the anchor and how the active link is found.
+1. Write its component with the [frame](Styling-and-Theme#the-frame): a `<section id="…">` with a `SectionHead`.
+2. Place it in `App.tsx`.
+3. Add its `id` and `name` to `sections.json`, and it is in the header, the menu and the search.

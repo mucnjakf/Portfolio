@@ -8,22 +8,22 @@
   "contactUrl": "https://minimalist.hr/contact",
   "services": [
     {
-      "icon": "LuRocket",
+      "id": "product",
       "title": "Product design & development",
       "description": "From a blank page to a product in the market. Discovery, interface design, architecture and delivery handled by one team, so nothing is lost between the idea and the thing people actually use."
     },
     {
-      "icon": "LuBlocks",
+      "id": "software",
       "title": "Custom software",
       "description": "Internal systems built around how the work actually happens, not around what an off-the-shelf tool allows. Integrations with the systems already in place, and only the features the business will really use."
     },
     {
-      "icon": "LuRefreshCcw",
+      "id": "modernization",
       "title": "Modernization",
       "description": "Fragile systems rebuilt into clean architecture, nothing lost. Legacy behaviour is documented and preserved, the codebase becomes safe to change, and the migration happens in steps instead of one risky rewrite."
     },
     {
-      "icon": "LuCompass",
+      "id": "strategy",
       "title": "Technical strategy",
       "description": "A second senior opinion before the expensive decision. Architecture reviews, technology choices, delivery planning and code audits, written down clearly enough for both engineers and stakeholders to act on."
     }
@@ -52,6 +52,136 @@
     {
       "title": "Support",
       "description": "A named engineer stays on, month to month, no lock-in."
+    }
+  ],
+  "works": [
+    {
+      "id": "system",
+      "name": "Lift-Mučnjak system",
+      "kind": "Elevator maintenance",
+      "title": "A lift company’s office, off spreadsheets and paper",
+      "description": "An internal business system for a lift company: clients and their lifts, maintenance, offers, invoices and vehicles in one place, with alerts before anything runs out.",
+      "results": [
+        {
+          "figure": "0",
+          "text": "Penalties paid since launch"
+        },
+        {
+          "figure": "10",
+          "text": "Kinds of alert, from SIM credit to vehicle registrations"
+        },
+        {
+          "figure": "30",
+          "text": "Days’ warning before SIM credit or a registration runs out"
+        },
+        {
+          "figure": "12",
+          "text": "Days of work, 28 November to 9 December, to go live"
+        }
+      ],
+      "technologies": [
+        ".NET 11",
+        "ASP.NET Core",
+        "EF Core",
+        "PostgreSQL",
+        "Keycloak",
+        "Gotenberg",
+        "React.js",
+        "TypeScript",
+        "Vite",
+        "TanStack",
+        "shadcn/ui",
+        "Tailwind CSS",
+        "MapLibre GL",
+        "Aspire",
+        "Docker",
+        "Resend",
+        "GitHub Actions",
+        "SonarQube"
+      ],
+      "url": "https://minimalist.hr/work/lift-mucnjak-business-system/",
+      "seconds": 22
+    },
+    {
+      "id": "app",
+      "name": "Herculean",
+      "kind": "Own product",
+      "title": "A workout log that knows your week",
+      "description": "Our own phone app for lifters on a fixed weekly split: plan the week, log sets at the gym, and see whether you are getting stronger.",
+      "results": [
+        {
+          "figure": "380+",
+          "text": "Screens and states designed before the build"
+        },
+        {
+          "figure": "10",
+          "text": "Features, each shipped app and API together"
+        },
+        {
+          "figure": "1,900+",
+          "text": "Automated tests across the app and the API"
+        },
+        {
+          "figure": "8",
+          "text": "Themes, four dark and four light"
+        }
+      ],
+      "technologies": [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "TanStack Query",
+        ".NET 11",
+        "ASP.NET Core",
+        "PostgreSQL",
+        "EF Core",
+        "Resend",
+        "Docker",
+        "Caddy",
+        "GitHub Actions",
+        "EAS",
+        "SonarQube",
+        "Astro",
+        "GSAP"
+      ],
+      "url": "https://minimalist.hr/work/herculean/",
+      "seconds": 14
+    },
+    {
+      "id": "website",
+      "name": "Lift-Mučnjak website",
+      "kind": "Elevator maintenance",
+      "title": "A lift company, easy to find and quick to call",
+      "description": "A rebuild for a lift company: real pages search engines can read, the 24/7 line on every page, and two forms that reach the right person.",
+      "results": [
+        {
+          "figure": "6",
+          "text": "Pages search engines can read, up from one"
+        },
+        {
+          "figure": "0",
+          "text": "Cookies or third-party requests on page load"
+        },
+        {
+          "figure": "100",
+          "text": "Lighthouse accessibility, best practices and SEO"
+        }
+      ],
+      "technologies": [
+        "React.js",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "PHP 8.1",
+        "Resend",
+        "Cloudflare Turnstile",
+        "Vitest",
+        "cPanel",
+        "GitHub Actions"
+      ],
+      "url": "https://minimalist.hr/work/lift-mucnjak-website/",
+      "seconds": 12
     }
   ]
 }

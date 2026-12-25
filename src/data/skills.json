@@ -1,7 +1,6 @@
 [
   {
     "category": "Frontend",
-    "icon": "LuMonitor",
     "sections": [
       {
         "title": "Programming languages",
@@ -44,7 +43,6 @@
   },
   {
     "category": "Backend",
-    "icon": "LuServer",
     "sections": [
       {
         "title": "Programming languages",
@@ -80,7 +78,6 @@
   },
   {
     "category": "Architecture",
-    "icon": "LuLayers",
     "sections": [
       {
         "title": "System",
@@ -94,7 +91,7 @@
         "title": "Software",
         "skills": [
           { "name": "Clean arch.", "highlight": true },
-          { "name": "Domain driven design", "highlight": true },
+          { "name": "Domain-driven design", "highlight": true },
           { "name": "REST", "highlight": true },
           { "name": "Layered arch.", "highlight": false }
         ]
@@ -103,7 +100,6 @@
   },
   {
     "category": "Infrastructure",
-    "icon": "LuCloud",
     "sections": [
       {
         "title": "DevOps",
@@ -128,7 +124,6 @@
   },
   {
     "category": "Paradigms",
-    "icon": "LuGitFork",
     "sections": [
       {
         "title": "Design patterns",
@@ -163,7 +158,6 @@
   },
   {
     "category": "Tools",
-    "icon": "LuWrench",
     "sections": [
       {
         "title": "Development",
@@ -187,7 +181,7 @@
       {
         "title": "Operating systems",
         "skills": [
-          { "name": "MacOS", "highlight": true },
+          { "name": "macOS", "highlight": true },
           { "name": "Linux", "highlight": true },
           { "name": "Windows", "highlight": false }
         ]

@@ -1,25 +1,18 @@
-import type { ElementType } from "react";
+import PageLink from "../navigation/PageLink.tsx";
 
-function ButtonLinkPrimary({
-  text,
-  href,
-  icon: Icon,
-}: {
-  text: string;
-  href: string;
-  icon: ElementType;
-}) {
-  const isExternal = href.startsWith("http");
-
+// The square stands on the line of the words like a full stop, and blinks when it is pointed at
+function ButtonLinkPrimary({ text, href }: { text: string; href: string }) {
   return (
-    <a
+    <PageLink
       href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noreferrer" : undefined}
-      className="me-3 flex w-fit cursor-pointer items-center rounded-xl border border-blue-700 bg-blue-600 px-4 py-2 text-sm font-semibold text-zinc-100 transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-600"
+      className="group inline-flex min-h-12 items-center justify-center gap-[0.42em] border border-ink bg-ink px-[22px] text-base leading-none font-medium tracking-snug text-paper transition-colors hover:bg-paper hover:text-ink active:translate-y-px"
     >
-      <Icon size={14} className="me-2" aria-hidden="true" /> {text}
-    </a>
+      {text}
+      <span
+        aria-hidden="true"
+        className="size-[0.3em] flex-none translate-y-[0.18em] bg-current group-hover:animate-blink-twice"
+      />
+    </PageLink>
   );
 }
 

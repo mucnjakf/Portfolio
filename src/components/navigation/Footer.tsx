@@ -1,49 +1,68 @@
-import IconLinkFlat from "../button/IconLinkFlat.tsx";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { LuPhone, LuMail } from "react-icons/lu";
-import MinimalistIcon from "../display/MinimalistIcon.tsx";
+import { LuArrowUpRight, LuChevronUp, LuPause, LuPlay } from "react-icons/lu";
+import LineIcon from "../display/LineIcon.tsx";
+import PageLink from "./PageLink.tsx";
+import { useMotion } from "../../hooks/useMotion.ts";
 import { DataService } from "../../services/dataService.tsx";
+import { MotionService } from "../../services/motionService.ts";
+
+const Item =
+  "group flex h-full min-h-16 w-full items-center justify-between gap-3.5 px-pad py-3 text-left text-sm";
 
 function Footer() {
-  const { socialLinks } = DataService.getProfile();
+  const { name, url } = DataService.getStudio();
+  const { reduced, paused } = useMotion();
+  const Icon = paused ? LuPlay : LuPause;
 
   return (
-    <footer className="w-full bg-zinc-50 dark:bg-zinc-950">
-      <div className="mx-auto flex w-full max-w-[1300px] items-center justify-between px-4 py-5 min-[650px]:px-10">
-        <div className="flex items-center text-sm font-medium text-zinc-400 dark:text-zinc-600">
-          &copy; {new Date().getFullYear()}.
-        </div>
+    <footer className="sheet mt-hair mb-margin">
+      <div className="band">
+        <div
+          className={`cells sm:grid-cols-2 ${reduced ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
+        >
+          <div className="cell">
+            <p className={`${Item} text-graphite`}>
+              © {new Date().getFullYear()} {DataService.getProfile().fullName}
+            </p>
+          </div>
 
-        <div className="flex gap-3">
-          <IconLinkFlat
-            icon={LuPhone}
-            label="Phone"
-            href={`tel:${socialLinks.phone}`}
-          />
+          <div className="cell">
+            <PageLink
+              href={url}
+              aria-label={`${name}, the studio`}
+              className={`act ${Item}`}
+            >
+              {/* The studio's own signature: its name and its square */}
+              <span className="inline-flex items-baseline gap-[0.1em] font-semibold tracking-snug uppercase after:size-[0.27em] after:bg-current">
+                {name}
+              </span>
+              <LineIcon icon={LuArrowUpRight} move="out" />
+            </PageLink>
+          </div>
 
-          <IconLinkFlat
-            icon={LuMail}
-            label="Email"
-            href={`mailto:${socialLinks.email}`}
-          />
+          {!reduced && (
+            <div className="cell">
+              <button
+                type="button"
+                onClick={MotionService.toggle}
+                className={`act ${Item} font-medium`}
+              >
+                {paused ? "Play motion" : "Pause motion"}
+                <Icon
+                  size={16}
+                  strokeWidth={0}
+                  aria-hidden="true"
+                  className="flex-none fill-current"
+                />
+              </button>
+            </div>
+          )}
 
-          <IconLinkFlat
-            icon={MinimalistIcon}
-            label="Minimalist studio"
-            href={socialLinks.minimalist}
-          />
-
-          <IconLinkFlat
-            icon={FaLinkedinIn}
-            label="LinkedIn"
-            href={socialLinks.linkedin}
-          />
-
-          <IconLinkFlat
-            icon={FaGithub}
-            label="GitHub"
-            href={socialLinks.github}
-          />
+          <div className="cell">
+            <a href="#top" className={`act ${Item} font-medium`}>
+              To the top
+              <LineIcon icon={LuChevronUp} move="up" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

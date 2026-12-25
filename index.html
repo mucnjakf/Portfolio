@@ -1,37 +1,68 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="dark scroll-smooth has-focus-visible:scroll-auto motion-reduce:scroll-auto" data-splash="">
     <head>
         <meta charset="UTF-8"/>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
         <title>Filip Mučnjak · Software Engineer</title>
-        <meta name="description" content="Filip Mučnjak, software engineer specializing in .NET and modern frontend frameworks. Projects, skills, experience and contact."/>
+        <meta name="description" content="Filip Mučnjak, software engineer building web, desktop and mobile applications. Projects, studio, skills, contracts and contact."/>
         <link rel="canonical" href="https://mucnjakf.dev/"/>
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa"/>
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b"/>
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f4f1"/>
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111110"/>
         <meta property="og:type" content="website"/>
         <meta property="og:url" content="https://mucnjakf.dev/"/>
         <meta property="og:title" content="Filip Mučnjak · Software Engineer"/>
-        <meta property="og:description" content="Software engineer specializing in .NET and modern frontend frameworks. Projects, skills, experience and contact."/>
+        <meta property="og:description" content="Software engineer building web, desktop and mobile applications. Projects, studio, skills, contracts and contact."/>
         <meta property="og:image" content="https://mucnjakf.dev/og-image.png"/>
         <meta property="og:image:width" content="1200"/>
         <meta property="og:image:height" content="630"/>
-        <meta property="og:image:alt" content="Filip Mučnjak, software engineer, with the mucnjakf.dev brand"/>
+        <meta property="og:image:alt" content="Filip Mučnjak, software engineer, with the mf logo"/>
         <meta name="twitter:card" content="summary_large_image"/>
         <meta name="twitter:image" content="https://mucnjakf.dev/og-image.png"/>
-        <link rel="preconnect" href="https://fonts.googleapis.com"/>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-        <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+        <link rel="preload" href="/src/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin/>
         <link href="/index.css" rel="stylesheet"/>
         <script>
-            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
+            {
+                const root = document.documentElement;
+                let saved;
+                try {
+                    saved = localStorage.getItem('theme');
+                } catch {
+                    // The browser may keep nothing, so there is no saved theme
+                }
+                root.classList.toggle('dark', saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+
+                // One line of the screen, whatever its density
+                const setHair = () => root.style.setProperty('--hair', `${Math.max(1, Math.floor(devicePixelRatio)) / devicePixelRatio}px`);
+                setHair();
+                addEventListener('resize', setHair);
+
+                // The splash is on screen from this frame on
+                requestAnimationFrame(() => (root.dataset.shown = performance.now()));
             }
         </script>
     </head>
-    <body class="bg-zinc-50 dark:bg-zinc-950">
+    <body>
+        <!-- Out of React, so it moves while the rest is still loading. Its styles are in index.css. -->
+        <div id="splash" aria-hidden="true">
+            <div class="above"></div>
+            <div class="below"></div>
+            <div class="to"></div>
+            <div class="on"></div>
+            <div class="mark">
+                <svg class="letters" viewBox="0 0 32 32">
+                    <path style="--at: 380ms; --time: 110ms" pathLength="1" d="M6.5 25V13"/>
+                    <path style="--at: 460ms; --time: 230ms" pathLength="1" d="M6.5 18.2C6.5 15.9 8 14.5 10 14.5S13.5 15.9 13.5 18.2V25"/>
+                    <path style="--at: 670ms; --time: 220ms" pathLength="1" d="M13.5 18.2C13.5 15.9 15 14.5 17 14.5H27"/>
+                    <path style="--at: 870ms; --time: 300ms" pathLength="1" d="M27 8.5H24.1C21.9 8.5 20.5 10 20.5 12.3V25"/>
+                </svg>
+                <svg class="whole" viewBox="0 0 32 32">
+                    <path d="M0 0H32V32H0Z"/>
+                    <path d="M6.5 25V13M6.5 18.2C6.5 15.9 8 14.5 10 14.5S13.5 15.9 13.5 18.2V25M13.5 18.2C13.5 15.9 15 14.5 17 14.5H27M27 8.5H24.1C21.9 8.5 20.5 10 20.5 12.3V25"/>
+                </svg>
+            </div>
+        </div>
         <div id="root"></div>
         <script type="module" src="/src/main.tsx"></script>
     </body>

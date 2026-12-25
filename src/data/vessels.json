@@ -1,0 +1,47 @@
+[
+  {
+    "number": 87,
+    "way": "M-14 62L70 128L150 226L262 318L376 414",
+    "start": 0.62,
+    "pace": 11,
+    "speed": "11.2 kn",
+    "time": "2 h",
+    "isLegal": true
+  },
+  {
+    "number": 214,
+    "way": "M206 232l20 9l-26 7l24 9l-28 7l22 9l-14 -26z",
+    "start": 0.2,
+    "pace": 5,
+    "speed": "0.8 kn",
+    "time": "16 h",
+    "isLegal": false
+  },
+  {
+    "number": 132,
+    "way": "M300 420L210 352L112 262L40 150L-20 96",
+    "start": 0.65,
+    "pace": 9,
+    "speed": "9.4 kn",
+    "time": "3 h",
+    "isLegal": true
+  },
+  {
+    "number": 46,
+    "way": "M58 306l24 5l-20 11l26 4l-24 11l22 3l-16 -30z",
+    "start": 0.2,
+    "pace": 5,
+    "speed": "1.1 kn",
+    "time": "14 h",
+    "isLegal": false
+  },
+  {
+    "number": 305,
+    "way": "M150 414L214 330L300 292L334 232",
+    "start": 0.92,
+    "pace": 7,
+    "speed": "6.3 kn",
+    "time": "1 h",
+    "isLegal": true
+  }
+]

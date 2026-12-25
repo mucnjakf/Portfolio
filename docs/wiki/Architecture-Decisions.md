@@ -14,41 +14,37 @@ The choices that shaped the portfolio, each with its reason and its cost. Status
 - **Why:** content changes don't touch components, the files are easy to review in a diff, and there is one place where data enters the app.
 - **Cost:** no editor: content changes need a commit and a deploy. The JSON is cast, not validated, so a typo only shows on the page.
 
-## ADR-03: Icons and images resolved by name in components
+## ADR-03: Pictures and drawings resolved by name in components
 
-- **Decision:** JSON names icons (`"LuRocket"`) and implies images (company name, project name); small maps in the components turn them into imports.
-- **Why:** JSON can't hold components or bundled files, and imports let Vite fingerprint and optimise every image.
-- **Cost:** a new icon or logo needs a code change next to the data change.
+- **Decision:** JSON only holds names (a company, a school, a project, the `id` of a service); small maps in the components turn them into logos and drawings.
+- **Why:** JSON can't hold components or bundled files, and imports let Vite fingerprint every file.
+- **Cost:** a new logo or drawing needs a code change next to the data change. Without one, a company, school or project is shown with its text only.
 
-## ADR-04: Tailwind CSS v4 utilities only
+## ADR-04: Tailwind CSS v4 utilities with the site's own tokens
 
-- **Decision:** all styling as utility classes, with the theme in `index.css` and classes sorted by Prettier.
-- **Why:** styles live next to the markup they style, nothing is unused, and a consistent palette and spacing scale come for free.
+- **Decision:** all styling as utility classes, sorted by Prettier. `index.css` holds the tokens and a few utilities for the frame, and Tailwind's own colours, sizes and breakpoints are switched off.
+- **Why:** styles live next to the markup they style, nothing is unused, and nobody can leave the palette or the scale by accident.
 - **Cost:** long class lists, and conditional classes written as template-literal ternaries.
 
 ## ADR-05: Class-based dark mode set before the first paint
 
-- **Decision:** the `dark` class on `<html>`, set by an inline script in `index.html` from the saved choice or the system preference; only an explicit switch is saved.
+- **Decision:** the `dark` class on `<html>`, set by an inline script in `index.html` from the saved choice or the system preference; only an explicit switch is saved. The colour tokens turn over under the class, so components have one set of classes for both themes.
 - **Why:** no flash of the wrong theme, and visitors keep following their system until they choose.
-- **Cost:** the script and `NavBar` must agree on the storage key and values (`theme`: `light` / `dark`).
+- **Cost:** the script and `ThemeService` must agree on the storage key and values (`theme`: `light` / `dark`).
 
-## ADR-06: Motion for animation, a canvas for the background
+## ADR-06: Own hooks for animation, Motion for a few things
 
-- **Decision:** Motion for reveals and the gallery; a hand-written canvas for the dot grid.
-- **Why:** Motion handles in-view triggers, exit animations, dragging and reduced motion in one place; a canvas can draw thousands of dots that react to the pointer, which DOM elements couldn't do smoothly.
-- **Cost:** Motion adds noticeably to the bundle, and the canvas runs continuously, so it has to pause off screen and respect reduced motion by itself.
+- **Decision:** what moves by itself is built on small hooks (`useLoop`, `useStory`, `useCanvas`) that all obey one switch, `MotionService`. Motion is used to notice what is on screen, to move numbers, and for the fade between OrderPoint's slides.
+- **Why:** almost every drawing plays by itself, and all of them must stop off screen, with the pause button and with reduced motion. One place for that rule is safer than a setting on every animation.
+- **Cost:** the timing of a scene is written by hand, as a list of seconds.
 
 ## ADR-07: Showcase images rendered from HTML mockups
 
-- **Decision:** project images are HTML pages in `design/showcase` that frame real screenshots, rendered to WebP by `render.py` in light and dark.
-- **Why:** the images share the site's typography, colours and frames, and can be re-rendered whenever a screenshot or a headline changes.
-- **Cost:** a Python and Edge setup outside the Node toolchain, and screenshots to retake when an app changes ([Showcase images](Showcase-Images)).
+**Superseded by ADR-11.** Project images were HTML pages that framed real screenshots, rendered to WebP by a script. The link preview image is still made this way ([Configuration](Configuration#share-image-and-touch-icon)).
 
 ## ADR-08: A light and a dark version of every showcase
 
-- **Decision:** two images per showcase, swapped with Tailwind's `dark:` classes; app screenshots are taken in the app's matching theme.
-- **Why:** an image that ignores the theme looks out of place on the page.
-- **Cost:** twice the images to produce; only one is downloaded per visit.
+**Superseded by ADR-11.** There are no showcase images any more. OrderPoint's recorded screens still come in both themes, and only the current one is loaded.
 
 ## ADR-09: Deploys started by hand
 
@@ -60,4 +56,16 @@ The choices that shaped the portfolio, each with its reason and its cost. Status
 
 - **Decision:** React, Tailwind, Motion and react-icons at run time; nothing new without a reason.
 - **Why:** a small surface to keep up to date and a small bundle.
-- **Cost:** small things (the carousel, the Minimalist icon, the theme switch) are written in the project rather than installed.
+- **Cost:** the search, the device frames, the charts and the drawings are written in the project rather than installed.
+
+## ADR-11: Projects shown at work instead of in pictures
+
+- **Decision:** OrderPoint runs in the page as working models that share one order, next to recorded screens of its other apps. The smaller projects are drawn in use, in the page's own style, with made-up data. The studio's models are used as they were compiled for its site.
+- **Why:** pictures of apps only display them. A visitor who orders a drink and sees it arrive at the bar understands the project without reading about it. Drawings also stay sharp, follow the theme and weigh little.
+- **Cost:** the models are copies: when an app changes, they have to be changed by hand. A new project needs its scene written ([Project drawings](Project-Drawings)).
+
+## ADR-12: Nothing from other servers
+
+- **Decision:** fonts, pictures and recordings are bundled, and there is no analytics.
+- **Why:** no visitor data goes to a third party, and the page doesn't wait for other hosts.
+- **Cost:** the fonts are subsets, so a character outside them falls back to a system font; there are no numbers about visits.

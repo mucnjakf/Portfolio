@@ -6,14 +6,23 @@ Problems you may run into while changing the portfolio, and what fixes them.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| A project's GitHub button leads to a 404 | The project's `name` isn't its repository name | Use the exact repository name; the link is `github.com/mucnjakf/<name>` |
-| A project shows no image | Its `name` isn't a key in `ProjectMap`, or (for a single image) there's no `showcase` entry | Add the images to `ProjectMap` under the exact name ([Editing content](Editing-Content)) |
-| A gallery has fewer slides than its `gallery` list | A slide's `id` has no images in `ProjectMap` | Add the slide's images under that id |
-| A company or school shows an "X" instead of a logo | No `CompanyMap` key equal to the company, or no `SchoolMap` key the institution starts with | Add the logo and the key |
-| A service or skill area shows the wrong icon | Its `icon` name isn't in that section's `IconMap`, so the fallback is used | Import the icon and add it to the map |
-| A project shows "In development" though it's done | `status` isn't exactly `completed` | Use `completed` or `in-development` |
+| "View on GitHub" leads to a 404 | The project's `name` isn't its repository name | Use the exact repository name; the link is `github.com/mucnjakf/<name>` |
+| A project shows its name instead of a drawing | Its `name` isn't a key in `SceneMap` | Register its scene under the exact name ([Project drawings](Project-Drawings#adding-one)) |
+| A company or school has no logo | No `CompanyMap` key equal to the company, or no `SchoolMap` key the institution starts with | Add the logo and the key |
+| A contract is missing on the chart, or its line is odd | `dateRange` isn't written like `"Oct 2025 - May 2026"` | Use English months of three letters, and a hyphen between two spaces |
+| A skill has no number though it was used | Its name differs from the one in the `techStack` | Use the same name, or add a link in `skillLinks.json` |
+| A slide of the demo shows the overview's devices | Its `id` has no case in `OrderPointSlide.tsx` | Add the case |
 | A misspelt field shows nothing, and the build passes | JSON is cast to its type, not checked | Compare with [Content model](Content-Model) |
-| A navigation link isn't highlighted | The section's `Subtitle` `id` and the `NavItems` `href` differ | Make them the same |
+| A link in the header does nothing | Its `id` in `sections.json` isn't the `id` of a `<section>` | Make them the same |
+
+## Styles and motion
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| A Tailwind class does nothing | Its token doesn't exist here: Tailwind's own colours, sizes and breakpoints are off | Use one of the site's [tokens](Styling-and-Theme#tokens) |
+| Something keeps moving after "Pause motion" | It isn't built on `useLoop` or `useStory`, or it's a CSS animation | Use the hooks, or add a line under `[data-motion="paused"]` in `index.css` |
+| Nothing on the page moves | The system asks for reduced motion, or motion was paused | Check the system's setting ("Animation effects" on Windows), or press "Play motion" |
+| The splash doesn't show | It isn't shown with reduced motion | Same |
 
 ## Building and formatting
 
@@ -24,14 +33,12 @@ Problems you may run into while changing the portfolio, and what fixes them.
 | `npm run build` fails on an unused variable or parameter | `noUnusedLocals` / `noUnusedParameters` | Remove it |
 | `npm run build` fails on an import | Type imports must use `import type` (`verbatimModuleSyntax`) | Change the import |
 
-## Showcase images
+## Link preview image
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `render.py` can't find the browser | Edge isn't at its default path | Set `BROWSER` to Edge's or Chrome's path |
-| `Screenshot not written` | The browser failed or took longer than 30 seconds | Run again; check the mockup opens in a normal browser |
-| A frame in a mockup is empty | The screen is missing for one theme | Add both `<screen>-light.webp` and `<screen>-dark.webp` |
-| A headline wraps onto three lines | It's longer than about 15 characters per line at 48 px | Shorten it; the copy column is 380 px wide |
+| `render.mjs` says a picture "was not made" | Edge isn't at its usual place | Set `BROWSER` to Edge's or Chrome's path |
+| Letters look different in the picture | A character isn't in the bundled font | See [Styling and theme](Styling-and-Theme#type) for what the fonts hold |
 
 ## After a deploy
 

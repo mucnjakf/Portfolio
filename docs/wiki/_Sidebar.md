@@ -8,7 +8,7 @@
 **Product**
 - [Features overview](Features-Overview)
 - [Page sections](Page-Sections)
-- [Project gallery](Project-Gallery)
+- [OrderPoint demo](OrderPoint-Demo)
 
 **Architecture**
 - [Architecture](Architecture)
@@ -28,7 +28,7 @@
 **Development**
 - [Getting started](Getting-Started)
 - [Editing content](Editing-Content)
-- [Showcase images](Showcase-Images)
+- [Project drawings](Project-Drawings)
 - [Deployment](Deployment)
 - [Coding conventions](Coding-Conventions)
 - [Troubleshooting](Troubleshooting)

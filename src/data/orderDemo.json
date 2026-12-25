@@ -1,0 +1,80 @@
+{
+  "number": 131,
+  "table": "T3",
+  "items": [
+    {
+      "id": "aperol",
+      "name": "Aperol Spritz",
+      "price": 8,
+      "note": "Portion 0.3 · Refreshing Italian classic."
+    },
+    {
+      "id": "espresso-martini",
+      "name": "Espresso Martini",
+      "price": 9.5,
+      "note": "Portion 0.2 · Vodka with fresh espresso."
+    },
+    {
+      "id": "mojito",
+      "name": "Mojito",
+      "price": 8.5,
+      "note": "Portion 0.3 · White rum, mint & lime."
+    }
+  ],
+  "categories": [
+    { "id": "cocktails", "name": "Cocktails", "count": 3 },
+    { "id": "coffee", "name": "Coffee", "count": 4 },
+    { "id": "desserts", "name": "Desserts", "count": 3 },
+    { "id": "beer", "name": "Beer", "count": 3 },
+    { "id": "food", "name": "Food", "count": 3 },
+    { "id": "soft-drinks", "name": "Soft Drinks", "count": 4 }
+  ],
+  "statuses": [
+    {
+      "guest": "Sent to the bar",
+      "bar": "Pending",
+      "note": "Waiting for a bartender."
+    },
+    {
+      "guest": "Accepted",
+      "bar": "Accepted",
+      "note": "A bartender has your order."
+    },
+    {
+      "guest": "Being prepared",
+      "bar": "Active",
+      "note": "Your order is being made right now."
+    },
+    {
+      "guest": "Served",
+      "bar": "Completed",
+      "note": "Enjoy your drinks."
+    }
+  ],
+  "queue": [
+    {
+      "number": 128,
+      "table": "T5",
+      "ago": "Placed 2 min ago",
+      "lines": [
+        { "id": "cappuccino", "name": "Cappuccino", "price": 3.2, "count": 1 }
+      ]
+    },
+    {
+      "number": 129,
+      "table": "T8",
+      "ago": "Placed 1 min ago",
+      "lines": [
+        { "id": "heineken", "name": "Heineken", "price": 4.2, "count": 1 },
+        { "id": "guinness", "name": "Guinness", "price": 5.2, "count": 1 }
+      ]
+    }
+  ],
+  "sales": [
+    { "name": "Cocktails", "total": 129.5 },
+    { "name": "Desserts", "total": 60.7 },
+    { "name": "Beer", "total": 44.4 },
+    { "name": "Coffee", "total": 24.7 },
+    { "name": "Food", "total": 14.4 }
+  ]
+}

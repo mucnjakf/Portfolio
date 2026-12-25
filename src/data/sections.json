@@ -1,0 +1,7 @@
+[
+  { "id": "projects", "name": "Projects" },
+  { "id": "studio", "name": "Studio" },
+  { "id": "skills", "name": "Skills" },
+  { "id": "contracts", "name": "Contracts" },
+  { "id": "education", "name": "Education" }
+]

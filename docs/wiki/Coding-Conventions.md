@@ -31,14 +31,16 @@ export default Thing;
 
 | Thing | Convention |
 | --- | --- |
-| Files | One component per PascalCase `.tsx` file, in a section folder (`profile`, `projects` …) or a kind folder (`button`, `display`, `typography`, `animation`) |
+| Files | One component per PascalCase `.tsx` file, in the folder of its section, its part of a section, or its kind ([Architecture](Architecture#folders)) |
 | Declaration | `function` component, props typed inline, `export default` at the bottom; no `React.FC`, no arrow components |
 | Shared props | Types used by several components go in `src/propTypes/<name>Props.ts` |
 | `className` | Optional, defaulting to `""`, appended to the component's own classes |
-| Constants | Module-level and PascalCase: `NavItems`, `IconMap`, `CompanyMap`, `Variants` |
+| Constants | Module-level and PascalCase: `CompanyMap`, `SceneMap`, `Moments`. Booleans start with `is`. |
 | Imports | Explicit `.tsx` / `.ts` extensions; `import type` for types |
-| Icons | Lucide (`react-icons/lu`) by default, `react-icons/fa` for brands; passed as `icon: ElementType` |
-| Comments | Rare and short, only for something surprising |
+| Icons | Lucide (`react-icons/lu`) in a `LineIcon`; `react-icons/md` only in OrderPoint's screens; no brand icons |
+| Hooks | One per file in `src/hooks`; state outside React is read with `useSyncExternalStore` |
+| Rules | In `src/services`, as objects of functions that know nothing about React |
+| Comments | A line or two: what a component is, or why something is done |
 
 ## Data
 
@@ -53,18 +55,22 @@ export default Thing;
 | Thing | Convention |
 | --- | --- |
 | Classes | Tailwind utilities only; order sorted by Prettier |
-| Colours | Zinc neutrals and the blue accent; every colour has a `dark:` partner |
-| Sections | The section shell: full-width `<section>`, a `max-w-[1300px]` column, `px-4 py-10 min-[650px]:p-10`, a `Subtitle` with the anchor id and a `Divider` |
-| Breakpoints | `min-[650px]` first, then `md`, `min-[768px]`, `lg`, `min-[1026px]` as needed; mobile-first |
-| Interactive elements | `cursor-pointer`, `transition-colors`, and the shared `focus-visible` outline |
+| Colours | The tokens (`paper`, `ink`, `rule` …), which turn over in dark mode by themselves |
+| Frame | `band`, `cells`, `cell`; lines aren't drawn with borders |
+| Sections | `<section id aria-labelledby className="band">`, a `SectionHead`, then cells |
+| Breakpoints | `sm`, `lg`, `xl`; mobile-first |
+| What can be pressed | `act` for whole cells, or one of the buttons and links; nothing else reacts to the pointer |
 | Conditional classes | Template-literal ternaries; no `clsx` |
 
 See [Styling and theme](Styling-and-Theme).
 
 ## Motion
 
-- Wrap blocks in `ScrollReveal` instead of writing new `motion.*` animations; stagger with `delay={index * 0.1}`.
-- Anything that moves must respect reduced motion ([Animation](Animation#reduced-motion)).
+- What moves by itself uses `useStory`, `useLoop` or `useCanvas`, so it stops off screen, with the pause button and with reduced motion. Give a story its `rest`.
+- An endless CSS animation needs a line under `[data-motion="paused"]` in `index.css`.
+- No reveals on scroll: content is there from the start.
+
+See [Animation](Animation).
 
 ## Formatting and checks
 

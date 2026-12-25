@@ -8,8 +8,7 @@ From a clean machine to the site running locally. It takes a few minutes, most o
 | --- | --- | --- |
 | [Node.js](https://nodejs.org/) | 24 (what CI uses) | Builds and runs the site |
 | [Git](https://git-scm.com/) | any | Getting the code |
-| [Python 3](https://www.python.org/) with [Pillow](https://pypi.org/project/pillow/) (optional) | any recent | Only to render showcase images |
-| Microsoft Edge or Chrome (optional) | current | Only to render showcase images |
+| Microsoft Edge or Chrome (optional) | current | Only to render the link preview image |
 
 ## 2. Get the code and install
 
@@ -39,6 +38,8 @@ Vite prints the local address (by default `http://localhost:5173`). Changes to c
 | `npm run preview` | Serves the last build, to check it as it will be published |
 
 CI runs the lint and the build before every deploy, so a change that passes both locally will deploy.
+
+Look at a visual change in both themes, on a narrow window, and with "Pause motion" pressed.
 
 ## 5. Find your way around
 

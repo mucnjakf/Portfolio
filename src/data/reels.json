@@ -1,0 +1,31 @@
+[
+  {
+    "id": "admin",
+    "frames": [
+      { "screen": "admin-orders", "x": 92, "y": 224 },
+      { "screen": "admin-payments", "x": 88, "y": 180 }
+    ]
+  },
+  {
+    "id": "management",
+    "frames": [
+      { "screen": "admin-items", "x": 82, "y": 462 },
+      { "screen": "admin-tables", "x": 82, "y": 373 }
+    ]
+  },
+  {
+    "id": "register",
+    "frames": [
+      { "screen": "reg-topay", "x": 414, "y": 40 },
+      { "screen": "reg-today", "x": 714, "y": 40 }
+    ]
+  },
+  {
+    "id": "bartender",
+    "frames": [
+      { "screen": "bt-tables", "x": 197, "y": 486 },
+      { "screen": "bt-review", "x": 260, "y": 725 },
+      { "screen": "bt-orders", "x": 93, "y": 1082 }
+    ]
+  }
+]

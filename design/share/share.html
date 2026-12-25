@@ -1,0 +1,1200 @@
+<!doctype html>
+<!-- The picture that is shown when a link to the site is shared. render.mjs makes public/og-image.png
+     from it. The layers are the drawings of the page's first screen. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Share image</title>
+    <style>
+      @font-face {
+        font-family: "Archivo";
+        src: url("../../src/assets/fonts/archivo.woff2") format("woff2");
+        font-weight: 400 600;
+      }
+
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        background: #f5f4f1;
+        color: #111110;
+        font-family: "Archivo", sans-serif;
+        font-weight: 500;
+      }
+
+      svg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        overflow: visible;
+      }
+
+      .frame {
+        fill: none;
+        stroke: #d2d0c7;
+      }
+
+      .strands {
+        fill: none;
+        stroke: #a5a298;
+        stroke-width: 1.25;
+        mask-image: linear-gradient(to right, rgb(0 0 0 / 0.4) 74%, #000 95%);
+      }
+
+      .strands .dot {
+        fill: #5f5d56;
+        stroke: none;
+      }
+
+      .side {
+        fill: #ecebe6;
+        stroke: #a5a298;
+        stroke-width: 1.25;
+      }
+
+      h1 {
+        position: absolute;
+        left: 72px;
+        top: 108px;
+        margin: 0;
+        font-size: 122px;
+        font-weight: 500;
+        line-height: 0.96;
+        letter-spacing: -0.042em;
+      }
+
+      p {
+        position: absolute;
+        margin: 0;
+      }
+
+      .role {
+        left: 76px;
+        top: 370px;
+        font-size: 44px;
+        line-height: 1.1;
+        letter-spacing: -0.036em;
+        color: #45433e;
+      }
+
+      .note {
+        top: 552px;
+        font-size: 27px;
+        line-height: 1.2;
+        letter-spacing: -0.012em;
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="frame" width="1200" height="630">
+      <path d="M40.5 0V630M1159.5 0V630M600.5 0V630M0 508.5H1200" />
+    </svg>
+
+    <svg class="strands" width="600" height="508">
+      <path
+        d="M-20 49.1L-9.1 47.1L2.1 46.5L14.4 47.7L28.3 50.8L43.8 55.7L61 61.7L79.3 68L98 73.9L116.2 78.7L133 81.8L147.5 83L159.3 82.6L168 81.1L174 79.3L177.7 78.4L180.2 79.4L182.4 83.4L185.8 91.1L191.4 102.8L200.2 118.4L212.7 137.3L229.1 158.3L249 180L271.7 200.8L296.1 219.1L320.9 233.3L344.8 242.5L366.7 246.2L385.6 244.4L401.1 237.7L413.1 227.5L421.9 215.2L428.3 202.7L433.3 191.7L437.9 183.8L443.2 180.1L450 181.2L458.9 187L470.1 196.8L483.4 209.5L498.4 223.4L514.4 236.8L530.6 248.2L546.2 256.3L560.8 260.2L574.2 260.9L587.1 261.7L600 262M-20 86.4L-8.1 83.3L6.1 78.2L22.8 72.1L41.4 66.5L60.4 62.8L78.3 62.4L93.3 66.4L104 75.4L110.2 89.4L112.1 107.8L111.3 129.2L109.9 152.2L110.5 174.5L115.6 194.3L126.9 209.5L145.4 218.6L170.6 220.8L201 215.9L234.1 204.3L266.8 187.4L295.9 166.9L318.7 145.3L333.7 124.8L340.5 107.8L340.1 96.4L334.7 91.9L327.2 95L320.8 105.7L318.4 123.2L322.1 146.1L333 172.2L350.9 199.6L374.2 225.8L400.9 249L428.3 267.5L454.1 280.5L476.3 287.7L493.8 289.5L506.8 286.9L516 281.2L523 274.1L529.7 267.2L537.5 261.9L547.6 259.1L560.2 259.2L574.2 261.1L587.1 261.8L600 262M-20 123.6L-6.9 126.3L4.4 131.3L13.9 138L22.3 145.4L30.5 152.5L39.9 158.5L51.4 162.4L66 163.8L83.9 162.4L105 158.1L128.4 151.3L152.7 142.7L176.2 133.1L197.3 123.6L214.6 115.2L226.9 108.8L234.1 105.4L236.5 105.4L235.4 109.4L232.5 117.2L229.8 128.5L229.4 142.8L233 159.3L242 177.1L256.7 195L276.9 212.1L301.5 227.7L328.8 240.9L356.8 251.3L383.6 258.7L407.3 263.2L427 264.9L441.9 264.5L452.3 262.4L459.1 259.2L463.5 255.8L467.1 252.5L471.4 250L477.6 248.4L486.4 248.1L498 248.9L512.2 250.7L527.9 253.3L544.2 256.3L560 259.3L574.2 261.3L587.1 261.8L600 262M-20 160.9L-4.7 154.4L11.9 147.4L27.6 142.9L40.6 143.4L49.6 150.2L54.7 163.8L57.4 183L60.4 205.5L66.7 228L79 246.8L98.6 258.4L125 260.1L155.7 250.7L187 230.5L214.4 201.7L234.2 167.7L244 133.2L244 103.1L236.5 82.1L225.8 73.7L217 79.7L215 100.2L223.2 133L242.6 174.6L271.8 220.1L307.1 264L343.4 301.3L375.7 327.9L400 341.4L414.3 341.1L419 328.3L416.6 305.9L411.1 278L406.8 249L407.3 223.3L414.8 204.2L429.5 193.8L449.6 192.6L472.6 199.5L495.3 212.2L515.3 227.6L531.3 242.7L543.5 254.6L553.4 261.5L562.8 262.9L574.2 261.5L587.1 261.9L600 262M-20 198.1L-5 190.1L10.1 181.8L24.2 175.6L36.6 173.6L46.9 177.1L55.2 186.8L62.1 202.5L68.5 223.2L75.8 247.2L85 272.1L97.2 295.1L113.1 313.8L132.6 325.5L155.1 328.7L179.4 322.2L204.1 306.1L227.4 281.3L247.7 249.7L263.8 214L275 177.3L281.5 143L284 114.2L283.8 93.6L282.9 83.1L283 83.6L285.9 95.2L292.8 116.7L304.5 146L320.8 180.5L341.2 217.2L364.2 252.8L388.3 284.6L411.9 310.1L433.5 327.7L452.1 336.9L467.3 337.8L479.1 331.5L488.4 319.9L496 305.1L503.3 289.5L511.3 275.3L520.7 264.3L532.1 257.7L545.4 255.8L559.9 258.2L574.2 261.7L587.1 261.9L600 262M-20 235.4L-9.2 236.2L-0.3 237L7.8 237.5L16.4 237.6L27 237.2L40.5 236.3L57.8 234.9L78.7 233.3L102.7 231.6L128.3 229.9L153.8 228.6L177.2 227.8L196.7 227.7L210.8 228.5L218.9 230.3L221 232.9L218.1 236.4L212 240.5L204.9 245L199.4 249.7L197.7 254.2L201.9 258.3L213 261.7L231.4 264.2L256.2 265.8L286 266.3L318.5 265.9L351.4 264.5L382 262.5L408.5 260.1L429.4 257.5L444 254.9L452.9 252.7L456.9 251.1L457.9 250L457.7 249.8L458.3 250.2L461.4 251.3L467.8 252.8L478.2 254.7L492 256.6L508.4 258.5L526.1 260L543.8 261.1L560.1 261.7L574.2 261.9L587.1 262L600 262M-20 272.6L-5.2 266.9L10.5 260.7L26.5 255.3L41.9 252L56 251.4L68 254.2L77.8 260.6L85.4 270.4L91.2 283.2L96 298.2L100.7 314.1L106.5 329.9L114.4 344L125.4 355.3L140 362.5L158.2 364.9L179.8 362L204 353.4L229.7 339.7L255.5 321.4L279.9 299.6L301.9 275.7L320.2 251.1L334.4 227.4L344.3 206L350.3 188.4L353.3 175.5L354.4 168L354.9 166.2L356.2 169.8L359.4 178.4L365.6 190.9L375.1 206.4L388.1 223.3L404.2 240.3L422.5 256.2L442.2 269.7L462.3 280.1L481.7 286.9L499.6 289.8L515.6 289.1L529.5 285.5L541.6 279.7L552.5 272.8L562.9 266L574.2 262.1L587.1 262L600 262M-20 309.9L-4.5 301.8L9.9 292.8L22.3 284.8L32.2 279.4L39.8 277.6L45.5 280.2L50.5 287.7L55.9 299.9L63.2 316.3L73.5 335.8L87.7 357.1L106.3 378.6L128.9 398.5L155 415.1L183.1 426.8L211.7 432.3L239 430.9L263.1 422L282.7 405.9L296.8 383.3L305.1 355.3L308 323.4L306.5 289.6L302.1 255.8L296.8 223.9L292.5 195.9L290.9 173.2L293.7 156.9L301.6 147.8L315 146L333.5 151L356 162L381.1 177.8L407.3 196.7L432.9 217.2L456.4 237.5L476.9 256L493.8 271.4L507.2 282.8L517.6 289.6L526 291.8L533.5 289.7L541.3 284.3L550.4 276.5L561.4 267.8L574.2 262.2L587.1 262.1L600 262M-20 347.1L-8.5 344.6L4.6 342.6L19.8 342L37.1 343.5L55.4 347.4L73.2 353.7L89.1 362L101.5 371.3L110 380.3L114.5 387.7L116.3 392L117.3 391.7L119.7 385.9L125.8 374.1L137.4 356.4L155.2 333.7L178.7 307.3L206.5 279.4L236.1 252.2L264.7 228.1L289.3 209.5L308 198.1L319.5 195.1L324.1 200.9L323.4 215.1L319.6 236.2L315.8 262.2L314.8 290.6L318.8 318.4L329.1 343.1L345.7 362.2L367.5 374.1L392.5 377.8L418.2 373.4L442.3 361.7L463.1 344.5L479.5 323.9L491.7 302.3L500.5 282.2L507.4 265.6L514.2 253.9L522.3 247.8L532.6 247.2L545.3 251.1L559.7 257.7L574.2 262.4L587.1 262.1L600 262M-20 384.4L-7.8 385.1L6.2 385.7L22.3 385.5L39.8 383.8L57.8 380.2L74.8 374.6L89.5 367.3L101 359.3L108.7 351.7L113 345.8L114.8 342.9L115.9 344.1L118.3 349.6L123.8 359.3L134.2 372L150.1 386.1L171.7 399.4L197.8 409.6L226.8 414.4L256.3 412.1L283.7 401.8L306.9 383.6L324.3 358.4L335.1 328.5L339.8 296.5L339.6 265.6L336.6 238.9L333.2 219L331.9 207.9L334.5 206.3L342.5 213.8L356 228.9L374.6 249.2L396.8 271.7L420.8 293.3L444.7 311.1L466.7 323.1L485.6 328L501 325.9L513 317.8L522.6 305.5L531 291.6L539.5 278.6L549.3 268.8L561 263.5L574.2 262.6L587.1 262.2L600 262M-20 421.6L-5.2 417.6L10.2 412.2L24.9 407.2L37.4 404.2L47 404.3L54 408.1L59.6 415.4L65.8 425L74.7 435.2L88.2 443.8L106.8 448.7L130.1 448.1L156.1 440.8L181.9 426.7L204.4 406.6L221.1 382.2L230.6 356L233.2 330.9L230.8 309.5L226.6 294.3L224.4 286.7L227.5 287.2L238.1 295.2L256.8 309.1L282.2 326.3L311.6 344.1L341.4 359.6L367.8 370.3L388.2 374.6L401.3 371.8L407.6 362.1L409.1 346.8L408.5 327.8L409.1 307.5L413.4 288.2L422.8 271.8L437.3 259.8L455.8 252.7L476.1 250.3L496.1 251.5L514 255.1L529.1 259.4L541.4 263L552 264.8L562.4 264.4L574.2 262.8L587.1 262.2L600 262M-20 458.9L-8.7 452.9L3.8 444.6L18 435.1L34 425.5L51.5 417L70 410.6L88.4 407.2L105.9 407.5L121.5 411.9L134.3 420.3L144 432.4L150.5 447.5L154.3 464.6L156.1 482.4L157.3 499.4L159.1 514.3L162.8 525.5L169.8 531.7L180.7 532.1L196.1 525.9L215.8 513L239.1 493.5L265 468.2L292 438.1L318.7 404.6L343.5 369.2L365.3 333.6L383.1 299.7L396.7 268.8L406.2 242.5L412.2 221.7L415.7 206.9L418 198.5L420.4 196L424.2 198.9L430.1 206.1L438.8 216.4L450.4 228.5L464.7 240.9L480.9 252.3L498.2 261.5L515.6 267.9L532.4 270.8L547.8 270.4L561.6 266.9L574.2 263L587.1 262.3L600 262"
+      />
+      <path class="dot" d="M-2.7 149.2h6v6h-6z" />
+      <path class="dot" d="M551.4 258.5h6v6h-6z" />
+      <path class="dot" d="M550.2 261.9h6v6h-6z" />
+    </svg>
+
+    <!-- Every plate is 600 x 375 and lies turned by 42 and tilted by 54 degrees -->
+    <svg width="1200" height="630">
+      <g transform="translate(886 262) scale(0.655)">
+        <g transform="translate(0 157.8)">
+          <path
+            d="M-348.4 36.1L-97.5 199.9V207.2L-348.4 43.4ZM-97.5 199.9L348.4 -36.1V-28.8L-97.5 207.2Z"
+            class="side"
+          />
+          <g transform="matrix(0.7431 -0.3933 0.6691 0.4368 -348.4 36.1)">
+            <path
+              d="M0 0H600V375H0Z"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <rect
+              x="24"
+              y="24"
+              width="304"
+              height="122"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="36"
+              y="45"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              Orders
+            </text>
+            <path
+              d="M24 54h304M24 77h304M24 100h304M24 123h304"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <rect x="36" y="62" width="32" height="7" fill="#a5a298" />
+            <rect x="92" y="62" width="26.04" height="7" fill="#d2d0c7" />
+            <rect x="158" y="62" width="46.44" height="7" fill="#d2d0c7" />
+            <rect x="236" y="62" width="40" height="7" fill="#d2d0c7" />
+            <rect x="36" y="85" width="32" height="7" fill="#a5a298" />
+            <rect x="92" y="85" width="35.28" height="7" fill="#d2d0c7" />
+            <rect x="158" y="85" width="31.32" height="7" fill="#d2d0c7" />
+            <rect x="236" y="85" width="59.2" height="7" fill="#d2d0c7" />
+            <rect x="36" y="108" width="32" height="7" fill="#a5a298" />
+            <rect x="92" y="108" width="23.1" height="7" fill="#d2d0c7" />
+            <rect x="158" y="108" width="38.88" height="7" fill="#d2d0c7" />
+            <rect x="236" y="108" width="72" height="7" fill="#d2d0c7" />
+            <rect x="24" y="123" width="304" height="23" fill="#111110" />
+            <text
+              x="36"
+              y="139.5"
+              fill="#f5f4f1"
+              font-size="13.5"
+              font-weight="500"
+            >
+              #131
+            </text>
+            <text
+              x="92"
+              y="139.5"
+              fill="#f5f4f1"
+              font-size="13.5"
+              font-weight="500"
+            >
+              T3
+            </text>
+            <text
+              x="158"
+              y="139.5"
+              fill="#f5f4f1"
+              font-size="13.5"
+              font-weight="500"
+            >
+              €16.50
+            </text>
+            <text
+              x="236"
+              y="139.5"
+              fill="#f5f4f1"
+              font-size="13.5"
+              font-weight="500"
+            >
+              Accepted
+            </text>
+            <rect
+              x="344"
+              y="24"
+              width="232"
+              height="122"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="356"
+              y="45"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              StockMovements
+            </text>
+            <path
+              d="M344 54h232M344 77h232M344 100h232M344 123h232"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <rect x="356" y="62" width="96" height="7" fill="#a5a298" />
+            <rect x="476" y="62" width="61.6" height="7" fill="#d2d0c7" />
+            <rect x="356" y="85" width="96" height="7" fill="#a5a298" />
+            <rect x="476" y="85" width="42.24" height="7" fill="#d2d0c7" />
+            <rect x="356" y="108" width="96" height="7" fill="#a5a298" />
+            <rect x="476" y="108" width="72.16" height="7" fill="#d2d0c7" />
+            <path
+              d="M328 135H344"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="24"
+              y="180"
+              fill="#5f5d56"
+              font-size="13.5"
+              font-weight="400"
+            >
+              App
+            </text>
+            <path
+              d="M90 175.5H576"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+              opacity="0.6"
+            />
+            <rect x="90" y="170" width="486" height="11" fill="#111110" />
+            <text
+              x="24"
+              y="205"
+              fill="#5f5d56"
+              font-size="13.5"
+              font-weight="400"
+            >
+              API
+            </text>
+            <path
+              d="M90 200.5H576"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+              opacity="0.6"
+            />
+            <rect x="116" y="195" width="446" height="11" fill="#111110" />
+            <text
+              x="24"
+              y="230"
+              fill="#5f5d56"
+              font-size="13.5"
+              font-weight="400"
+            >
+              Request
+            </text>
+            <path
+              d="M90 225.5H576"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+              opacity="0.6"
+            />
+            <rect x="146" y="220" width="392" height="11" fill="#111110" />
+            <text
+              x="24"
+              y="255"
+              fill="#5f5d56"
+              font-size="13.5"
+              font-weight="400"
+            >
+              SQL
+            </text>
+            <path
+              d="M90 250.5H576"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+              opacity="0.6"
+            />
+            <rect x="330" y="245" width="176" height="11" fill="#111110" />
+            <path
+              d="M0 317H600"
+              fill="none"
+              stroke="#111110"
+              stroke-width="1.25"
+            />
+            <rect
+              x="24"
+              y="283"
+              width="126"
+              height="68"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="38"
+              y="323"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              PostgreSQL
+            </text>
+            <rect x="131" y="294" width="8" height="8" fill="#111110" />
+            <rect
+              x="166"
+              y="283"
+              width="126"
+              height="68"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="180"
+              y="323"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              Redis
+            </text>
+            <rect x="273" y="294" width="8" height="8" fill="#111110" />
+            <rect
+              x="308"
+              y="283"
+              width="126"
+              height="68"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="322"
+              y="323"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              Blob storage
+            </text>
+            <rect x="415" y="294" width="8" height="8" fill="#111110" />
+            <rect
+              x="450"
+              y="283"
+              width="126"
+              height="68"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="464"
+              y="323"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              SignalR
+            </text>
+            <rect x="557" y="294" width="8" height="8" fill="#111110" />
+          </g>
+        </g>
+        <g transform="translate(0 52.6)">
+          <path
+            d="M-348.4 36.1L-97.5 199.9V207.2L-348.4 43.4ZM-97.5 199.9L348.4 -36.1V-28.8L-97.5 207.2Z"
+            class="side"
+          />
+          <g transform="matrix(0.7431 -0.3933 0.6691 0.4368 -348.4 36.1)">
+            <path
+              d="M0 0H600V375H0Z"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <rect
+              x="24"
+              y="24"
+              width="552"
+              height="327"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text x="42" y="53" fill="#111110" font-size="16" font-weight="500">
+              Api
+            </text>
+            <rect
+              x="66"
+              y="68"
+              width="468"
+              height="262"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text x="84" y="97" fill="#111110" font-size="16" font-weight="500">
+              Infrastructure
+            </text>
+            <rect
+              x="108"
+              y="112"
+              width="384"
+              height="197"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="126"
+              y="141"
+              fill="#111110"
+              font-size="16"
+              font-weight="500"
+            >
+              Application
+            </text>
+            <path
+              d="M0 222H150M600 222H450M300 0V156M300 375V288"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <rect x="20" y="218" width="8" height="8" fill="#111110" />
+            <rect x="572" y="218" width="8" height="8" fill="#111110" />
+            <rect x="296" y="20" width="8" height="8" fill="#111110" />
+            <rect x="296" y="347" width="8" height="8" fill="#111110" />
+            <rect x="62" y="218" width="8" height="8" fill="#111110" />
+            <rect x="530" y="218" width="8" height="8" fill="#111110" />
+            <rect x="296" y="64" width="8" height="8" fill="#111110" />
+            <rect x="296" y="326" width="8" height="8" fill="#111110" />
+            <rect x="104" y="218" width="8" height="8" fill="#111110" />
+            <rect x="488" y="218" width="8" height="8" fill="#111110" />
+            <rect x="296" y="108" width="8" height="8" fill="#111110" />
+            <rect x="296" y="305" width="8" height="8" fill="#111110" />
+            <rect x="150" y="156" width="300" height="132" fill="#111110" />
+            <text
+              x="168"
+              y="185"
+              fill="#f5f4f1"
+              font-size="16"
+              font-weight="500"
+            >
+              Domain
+            </text>
+            <text
+              x="432"
+              y="185"
+              text-anchor="end"
+              fill="#f5f4f1"
+              font-size="14"
+              font-weight="500"
+              opacity="0.72"
+            >
+              An order
+            </text>
+            <path
+              d="M196 226H404"
+              fill="#000"
+              stroke="#f5f4f1"
+              stroke-width="1.75"
+            />
+            <rect
+              x="189"
+              y="219"
+              width="14"
+              height="14"
+              fill="#111110"
+              stroke="#f5f4f1"
+              stroke-width="1.75"
+            />
+            <text
+              x="196"
+              y="262"
+              text-anchor="middle"
+              fill="#f5f4f1"
+              font-size="13.5"
+              font-weight="400"
+              opacity="0.72"
+            >
+              Pending
+            </text>
+            <rect
+              x="258.33"
+              y="219"
+              width="14"
+              height="14"
+              fill="#f5f4f1"
+              stroke="#f5f4f1"
+              stroke-width="1.75"
+            />
+            <text
+              x="265.33"
+              y="262"
+              text-anchor="middle"
+              fill="#f5f4f1"
+              font-size="13.5"
+              font-weight="500"
+            >
+              Accepted
+            </text>
+            <rect
+              x="327.67"
+              y="219"
+              width="14"
+              height="14"
+              fill="#111110"
+              stroke="#f5f4f1"
+              stroke-width="1.75"
+            />
+            <text
+              x="334.67"
+              y="262"
+              text-anchor="middle"
+              fill="#f5f4f1"
+              font-size="13.5"
+              font-weight="400"
+              opacity="0.72"
+            >
+              Active
+            </text>
+            <rect
+              x="397"
+              y="219"
+              width="14"
+              height="14"
+              fill="#111110"
+              stroke="#f5f4f1"
+              stroke-width="1.75"
+            />
+            <text
+              x="404"
+              y="262"
+              text-anchor="middle"
+              fill="#f5f4f1"
+              font-size="13.5"
+              font-weight="400"
+              opacity="0.72"
+            >
+              Completed
+            </text>
+          </g>
+        </g>
+        <g transform="translate(0 -52.6)">
+          <path
+            d="M-348.4 36.1L-97.5 199.9V207.2L-348.4 43.4ZM-97.5 199.9L348.4 -36.1V-28.8L-97.5 207.2Z"
+            class="side"
+          />
+          <g transform="matrix(0.7431 -0.3933 0.6691 0.4368 -348.4 36.1)">
+            <path
+              d="M0 0H600V375H0Z"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <path
+              d="M0 49H24M576 49H600"
+              fill="none"
+              stroke="#111110"
+              stroke-width="1.25"
+            />
+            <path
+              d="M300 74V96H73V126M527 176V206"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <rect
+              x="24"
+              y="24"
+              width="552"
+              height="50"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text x="42" y="55" fill="#111110" font-size="17" font-weight="500">
+              PUT
+            </text>
+            <text
+              x="102"
+              y="55"
+              fill="#111110"
+              font-size="17"
+              font-weight="500"
+            >
+              api/orders/{id}/accept
+            </text>
+            <text
+              x="558"
+              y="55"
+              text-anchor="end"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              204 No Content
+            </text>
+            <path
+              d="M24 151H576"
+              fill="none"
+              stroke="#111110"
+              stroke-width="1.25"
+            />
+            <rect
+              x="24"
+              y="126"
+              width="98"
+              height="50"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="73"
+              y="157"
+              text-anchor="middle"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              Telemetry
+            </text>
+            <rect
+              x="137.5"
+              y="126"
+              width="98"
+              height="50"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="186.5"
+              y="157"
+              text-anchor="middle"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              Orders
+            </text>
+            <rect
+              x="251"
+              y="126"
+              width="98"
+              height="50"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="300"
+              y="157"
+              text-anchor="middle"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              Menu
+            </text>
+            <rect
+              x="364.5"
+              y="126"
+              width="98"
+              height="50"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="413.5"
+              y="157"
+              text-anchor="middle"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              Tables
+            </text>
+            <rect
+              x="478"
+              y="126"
+              width="98"
+              height="50"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="527"
+              y="157"
+              text-anchor="middle"
+              fill="#111110"
+              font-size="15.5"
+              font-weight="500"
+            >
+              Cache
+            </text>
+            <text
+              x="300"
+              y="114"
+              text-anchor="middle"
+              fill="#5f5d56"
+              font-size="14"
+              font-weight="400"
+            >
+              MediatR pipeline
+            </text>
+            <rect
+              x="24"
+              y="206"
+              width="552"
+              height="145"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="40"
+              y="236"
+              fill="#111110"
+              font-size="16"
+              font-weight="500"
+            >
+              AcceptOrderCommandHandler
+            </text>
+            <path
+              d="M24 300H576"
+              fill="none"
+              stroke="#111110"
+              stroke-width="1.25"
+            />
+            <rect
+              x="40"
+              y="256"
+              width="122"
+              height="78"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="53"
+              y="288"
+              fill="#111110"
+              font-size="16"
+              font-weight="500"
+            >
+              Load
+            </text>
+            <text
+              x="53"
+              y="312"
+              fill="#111110"
+              font-size="13.5"
+              font-weight="500"
+            >
+              the order
+            </text>
+            <rect
+              x="172.7"
+              y="256"
+              width="122"
+              height="78"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="185.7"
+              y="288"
+              fill="#111110"
+              font-size="16"
+              font-weight="500"
+            >
+              Load
+            </text>
+            <text
+              x="185.7"
+              y="312"
+              fill="#111110"
+              font-size="13.5"
+              font-weight="500"
+            >
+              the bartender
+            </text>
+            <rect
+              x="305.4"
+              y="256"
+              width="122"
+              height="78"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="318.4"
+              y="288"
+              fill="#111110"
+              font-size="16"
+              font-weight="500"
+            >
+              Accept
+            </text>
+            <text
+              x="318.4"
+              y="312"
+              fill="#111110"
+              font-size="13.5"
+              font-weight="500"
+            >
+              the order
+            </text>
+            <rect
+              x="438.1"
+              y="256"
+              width="122"
+              height="78"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="451.1"
+              y="288"
+              fill="#111110"
+              font-size="16"
+              font-weight="500"
+            >
+              Save
+            </text>
+            <text
+              x="451.1"
+              y="312"
+              fill="#111110"
+              font-size="13.5"
+              font-weight="500"
+            >
+              to PostgreSQL
+            </text>
+          </g>
+        </g>
+        <g transform="translate(0 -157.8)">
+          <path
+            d="M-348.4 36.1L-97.5 199.9V207.2L-348.4 43.4ZM-97.5 199.9L348.4 -36.1V-28.8L-97.5 207.2Z"
+            class="side"
+          />
+          <g transform="matrix(0.7431 -0.3933 0.6691 0.4368 -348.4 36.1)">
+            <path
+              d="M0 0H600V375H0Z"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <path
+              d="M0 170H600"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <rect
+              x="24"
+              y="24"
+              width="156"
+              height="327"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text x="40" y="54" fill="#111110" font-size="16" font-weight="500">
+              Table T3
+            </text>
+            <path
+              d="M24 70H180"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <path
+              d="M46 96V246"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <rect
+              x="40"
+              y="90"
+              width="12"
+              height="12"
+              fill="#111110"
+              stroke="#111110"
+              stroke-width="1.25"
+            />
+            <text
+              x="64"
+              y="101"
+              fill="#5f5d56"
+              font-size="13.5"
+              font-weight="400"
+            >
+              Sent to the bar
+            </text>
+            <rect
+              x="40"
+              y="140"
+              width="12"
+              height="12"
+              fill="#111110"
+              stroke="#111110"
+              stroke-width="1.25"
+            />
+            <text
+              x="64"
+              y="151"
+              fill="#111110"
+              font-size="13.5"
+              font-weight="500"
+            >
+              Accepted
+            </text>
+            <rect
+              x="40"
+              y="190"
+              width="12"
+              height="12"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="64"
+              y="201"
+              fill="#5f5d56"
+              font-size="13.5"
+              font-weight="400"
+            >
+              Being prepared
+            </text>
+            <rect
+              x="40"
+              y="240"
+              width="12"
+              height="12"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="64"
+              y="251"
+              fill="#5f5d56"
+              font-size="13.5"
+              font-weight="400"
+            >
+              Served
+            </text>
+            <text
+              x="40"
+              y="321"
+              fill="#5f5d56"
+              font-size="14"
+              font-weight="400"
+            >
+              Order #131
+            </text>
+            <rect
+              x="220"
+              y="24"
+              width="356"
+              height="327"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="236"
+              y="54"
+              fill="#111110"
+              font-size="16"
+              font-weight="500"
+            >
+              Bar
+            </text>
+            <text
+              x="560"
+              y="54"
+              text-anchor="end"
+              fill="#5f5d56"
+              font-size="14"
+              font-weight="400"
+            >
+              3 open
+            </text>
+            <path
+              d="M220 70H576M220 110H576M220 150H576"
+              fill="none"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="236"
+              y="224"
+              fill="#111110"
+              font-size="14.5"
+              font-weight="500"
+            >
+              1 Aperol Spritz
+            </text>
+            <text
+              x="236"
+              y="250"
+              fill="#111110"
+              font-size="14.5"
+              font-weight="500"
+            >
+              1 Mojito
+            </text>
+            <rect
+              x="236"
+              y="296"
+              width="324"
+              height="39"
+              fill="#111110"
+              stroke="#111110"
+              stroke-width="1.25"
+            />
+            <text
+              x="398"
+              y="320.9"
+              text-anchor="middle"
+              fill="#f5f4f1"
+              font-size="15"
+              font-weight="500"
+            >
+              Start
+            </text>
+            <text
+              x="236"
+              y="96"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              #128
+            </text>
+            <text
+              x="292"
+              y="96"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              T5
+            </text>
+            <text
+              x="338"
+              y="96"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              €3.20
+            </text>
+            <text
+              x="560"
+              y="96"
+              text-anchor="end"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              Active
+            </text>
+            <text
+              x="236"
+              y="136"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              #129
+            </text>
+            <text
+              x="292"
+              y="136"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              T8
+            </text>
+            <text
+              x="338"
+              y="136"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              €9.40
+            </text>
+            <text
+              x="560"
+              y="136"
+              text-anchor="end"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              Accepted
+            </text>
+            <rect
+              x="220"
+              y="150"
+              width="356"
+              height="40"
+              fill="#fbfaf8"
+              stroke="#a5a298"
+              stroke-width="1.25"
+            />
+            <text
+              x="236"
+              y="176"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              #131
+            </text>
+            <text
+              x="292"
+              y="176"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              T3
+            </text>
+            <text
+              x="338"
+              y="176"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              €16.50
+            </text>
+            <text
+              x="560"
+              y="176"
+              text-anchor="end"
+              fill="#111110"
+              font-size="15"
+              font-weight="500"
+            >
+              Accepted
+            </text>
+            <rect x="20" y="166" width="8" height="8" fill="#111110" />
+            <rect x="176" y="166" width="8" height="8" fill="#111110" />
+            <rect x="216" y="166" width="8" height="8" fill="#111110" />
+            <rect x="572" y="166" width="8" height="8" fill="#111110" />
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <svg width="1200" height="630">
+      <g transform="translate(568 230) scale(2)" fill="none">
+        <path d="M0 0H32V32H0Z" fill="#111110" />
+        <path
+          d="M6.5 25V13M6.5 18.2C6.5 15.9 8 14.5 10 14.5S13.5 15.9 13.5 18.2V25M13.5 18.2C13.5 15.9 15 14.5 17 14.5H27M27 8.5H24.1C21.9 8.5 20.5 10 20.5 12.3V25"
+          stroke="#f5f4f1"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+      </g>
+    </svg>
+
+    <h1>Filip<br />Mučnjak</h1>
+    <p class="role">Software engineer</p>
+    <p class="note" style="left: 76px">Web, desktop and mobile apps</p>
+    <p class="note" style="left: 632px">mucnjakf.dev</p>
+  </body>
+</html>

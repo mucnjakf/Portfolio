@@ -5,6 +5,7 @@ export type Profile = {
   fullName: string;
   role: string;
   description: string;
+  resume: string;
   socialLinks: ProfileSocialLinks;
   highlights: ProfileHighlight[];
 };

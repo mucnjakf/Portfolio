@@ -1,0 +1,106 @@
+{
+  "layers": [
+    {
+      "report": "The apps people use",
+      "about": "The guest’s phone and the bar’s tablet. Table T3 pays on one, and the bar accepts, starts and completes the order on the other."
+    },
+    {
+      "report": "The API behind them",
+      "about": "One .NET API behind all five apps, with 118 endpoints. Every request takes this way to its handler."
+    },
+    {
+      "report": "The rules, kept apart",
+      "about": "Clean Architecture. Each part knows only the ones inside it, so the rules of an order depend on nothing else."
+    },
+    {
+      "report": "Where it all runs",
+      "about": "PostgreSQL, a cache, files and live messages. One trace follows a request through all of it."
+    }
+  ],
+  "steps": [
+    {
+      "verb": "POST",
+      "path": "api/orders",
+      "code": "201 Created",
+      "handler": "CreateOrderCommandHandler",
+      "tasks": [
+        ["Load", "table, items"],
+        ["Create", "the order"],
+        ["Charge", "the card"],
+        ["Save", "to PostgreSQL"]
+      ],
+      "reports": [
+        "T3 pays €16.50",
+        "POST api/orders",
+        "Starts as Pending",
+        "Order #131 saved"
+      ],
+      "answer": "The bar sees order #131",
+      "state": "Pending",
+      "milestone": "Sent to the bar"
+    },
+    {
+      "verb": "PUT",
+      "path": "api/orders/{id}/accept",
+      "code": "204 No Content",
+      "handler": "AcceptOrderCommandHandler",
+      "tasks": [
+        ["Load", "the order"],
+        ["Load", "the bartender"],
+        ["Accept", "the order"],
+        ["Save", "to PostgreSQL"]
+      ],
+      "reports": [
+        "The bar accepts",
+        "PUT …/accept",
+        "Only Pending can be accepted",
+        "Guest told over SignalR"
+      ],
+      "answer": "T3 reads “Accepted”",
+      "state": "Accepted",
+      "milestone": "Accepted"
+    },
+    {
+      "verb": "PUT",
+      "path": "api/orders/{id}/activate",
+      "code": "204 No Content",
+      "handler": "ActivateOrderCommandHandler",
+      "tasks": [
+        ["Load", "the order"],
+        ["Load", "the bartender"],
+        ["Start", "the order"],
+        ["Save", "to PostgreSQL"]
+      ],
+      "reports": [
+        "The bar starts it",
+        "PUT …/activate",
+        "Only its bartender can start it",
+        "Guest told over SignalR"
+      ],
+      "answer": "T3 reads “Being prepared”",
+      "state": "Active",
+      "milestone": "Being prepared"
+    },
+    {
+      "verb": "PUT",
+      "path": "api/orders/{id}/complete",
+      "code": "204 No Content",
+      "handler": "CompleteOrderCommandHandler",
+      "tasks": [
+        ["Load", "the order"],
+        ["Complete", "the order"],
+        ["Take", "from the stock"],
+        ["Save", "to PostgreSQL"]
+      ],
+      "reports": [
+        "The bar serves it",
+        "PUT …/complete",
+        "Only Active can be completed",
+        "Ingredients off the stock"
+      ],
+      "answer": "T3 reads “Served”",
+      "state": "Completed",
+      "milestone": "Served"
+    }
+  ]
+}

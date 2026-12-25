@@ -1,109 +1,90 @@
+import { useRef, useState } from "react";
+import ExperienceChart from "./ExperienceChart.tsx";
+import ExperienceJob from "./ExperienceJob.tsx";
+import LogoImage from "../display/LogoImage.tsx";
+import SectionHead from "../typography/SectionHead.tsx";
+import { useReadingPlace } from "../../hooks/useReadingPlace.ts";
 import { DataService } from "../../services/dataService.tsx";
-import Subtitle from "../typography/Subtitle.tsx";
-import Divider from "../display/Divider.tsx";
-import TechStackGroup from "../display/TechStackGroup.tsx";
-import ScrollReveal from "../animation/ScrollReveal.tsx";
-
-import FactoryXLogo from "../../assets/companies/factory-x.jpg";
-import KingICTLogo from "../../assets/companies/king-ict.jpg";
-import InfinumLogo from "../../assets/companies/infinum.jpg";
+import { DateService } from "../../services/dateService.ts";
+import type { Contract } from "../../types/contract.ts";
 import EnterwellLogo from "../../assets/companies/enterwell.jpg";
+import FactoryXLogo from "../../assets/companies/factory-x.jpg";
+import InfinumLogo from "../../assets/companies/infinum.jpg";
+import KingICTLogo from "../../assets/companies/king-ict.jpg";
 
-const CompanyMap = {
+const CompanyMap: Record<string, string | undefined> = {
   "Factory X": FactoryXLogo,
   "King ICT": KingICTLogo,
   Infinum: InfinumLogo,
   Enterwell: EnterwellLogo,
 };
+const Experience = DataService.getExperience();
+const Contracts = Experience.flatMap(({ company, projects }) =>
+  projects.map((project): Contract => {
+    const [start, end] = DateService.getSpan(project.dateRange);
+
+    return { name: project.name, company, start, end };
+  }),
+);
 
 function ExperienceSection() {
-  const experience = DataService.getExperience();
+  const list = useRef<HTMLDivElement>(null);
+  const { reading, place } = useReadingPlace(list);
+  const [pointed, setPointed] = useState(-1);
+  const shown = pointed >= 0 ? pointed : reading;
 
   return (
-    <section className="w-full border-b border-b-zinc-200 dark:border-b-zinc-800">
-      <div className="mx-auto max-w-[1300px] px-4 py-10 min-[650px]:p-10">
-        <div className="flex flex-col gap-2">
-          <Subtitle
-            text="Contracts"
-            id="contracts"
-            description="A chronological record of collaborations."
-          />
+    <section id="contracts" aria-labelledby="contracts-title" className="band">
+      <SectionHead
+        id="contracts-title"
+        title="Contracts"
+        description="A chronological record of collaborations."
+      />
 
-          <Divider className="mb-10" />
+      <div className="cells lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="cell">
+          {/* As high as the window, so the lines of the years go all the way down it */}
+          <div className="relative h-[400px] overflow-clip lg:sticky lg:top-[calc(var(--spacing-header)+var(--hair))] lg:h-[calc(100svh-var(--spacing-header)-var(--hair))] lg:min-h-[480px]">
+            <ExperienceChart
+              contracts={Contracts}
+              shown={shown}
+              place={place}
+              onPoint={setPointed}
+            />
+          </div>
         </div>
 
-        <div className="relative ml-6 flex flex-col gap-y-10 border-l border-zinc-400 dark:border-zinc-600">
-          <div className="absolute top-0 -left-1.5 h-3 w-3 rounded-full bg-zinc-400 dark:bg-zinc-600" />
+        <div ref={list} className="cells">
+          {Experience.map(({ company, location, projects }) => (
+            <div key={company} className="cells">
+              <div className="cell grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-0.5 px-pad py-5">
+                {CompanyMap[company] && (
+                  <LogoImage
+                    src={CompanyMap[company]}
+                    alt={`${company} logo`}
+                    className="row-span-2"
+                  />
+                )}
+                <h3 className="col-start-2 text-xl font-medium">{company}</h3>
+                <p className="col-start-2 text-xs text-graphite">{location}</p>
+              </div>
 
-          {experience.map((xp) => {
-            const companyLogo =
-              CompanyMap[xp.company as keyof typeof CompanyMap];
+              {projects.map((project) => {
+                const index = Contracts.findIndex(
+                  ({ name }) => name === project.name,
+                );
 
-            return (
-              <ScrollReveal key={xp.company}>
-                <div className="relative pl-10">
-                  <div className="absolute top-0 -left-6 flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-zinc-400 bg-zinc-100 dark:border-zinc-600">
-                    {companyLogo ? (
-                      <img
-                        src={companyLogo}
-                        alt={`${xp.company} logo`}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      "X"
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className="mb-1 font-bold text-zinc-950 dark:text-zinc-100">
-                      {xp.company}
-                    </h3>
-                    <p className="mb-1 text-sm text-zinc-600 dark:text-zinc-400">
-                      {xp.location}
-                    </p>
-                  </div>
-
-                  <Divider className="my-3" />
-
-                  {xp.projects.map((project, i) => (
-                    <div
-                      className="grid grid-cols-1 gap-x-3 gap-y-4 md:grid-cols-3 md:gap-y-3"
-                      key={project.name}
-                    >
-                      <div className="md:col-span-2">
-                        <h4 className="mb-1 text-sm text-zinc-950 dark:text-zinc-100">
-                          {project.name}
-                        </h4>
-                        <p className="mb-1 text-xs tracking-wide text-zinc-500 uppercase">
-                          {project.dateRange}
-                        </p>
-                        <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                          {project.description}
-                        </p>
-                      </div>
-
-                      {project.techStack.length > 0 && (
-                        <div>
-                          <TechStackGroup
-                            title="Tech stack"
-                            badges={project.techStack}
-                          />
-                        </div>
-                      )}
-
-                      {i < xp.projects.length - 1 && (
-                        <div className="col-span-1 mt-1 mb-4 md:col-span-3">
-                          <Divider />
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </ScrollReveal>
-            );
-          })}
-
-          <div className="absolute bottom-0 -left-1.5 h-3 w-3 rounded-full bg-zinc-400 dark:bg-zinc-600" />
+                return (
+                  <ExperienceJob
+                    key={project.name}
+                    id={`contract-${index}`}
+                    project={project}
+                    isOn={index === shown}
+                  />
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

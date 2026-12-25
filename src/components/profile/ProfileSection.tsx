@@ -1,113 +1,88 @@
-import ProfileImage from "./ProfileImage.tsx";
-import IconLinkSecondary from "../button/IconLinkSecondary.tsx";
-import MinimalistIcon from "../display/MinimalistIcon.tsx";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import Badge from "../display/Badge.tsx";
-import Title from "../typography/Title.tsx";
-import Paragraph from "../typography/Paragraph.tsx";
-import Divider from "../display/Divider.tsx";
-import ProfileHighlight from "./ProfileHighlight.tsx";
-import ProfileScrollButton from "./ProfileScrollButton.tsx";
+import { LuArrowUpRight } from "react-icons/lu";
+import PartnerMarks from "./PartnerMarks.tsx";
+import ProfileFigure from "./ProfileFigure.tsx";
+import ProjectMarks from "./ProjectMarks.tsx";
+import YearMarks from "./YearMarks.tsx";
+import TangleCanvas from "../animation/TangleCanvas.tsx";
+import ButtonLinkPrimary from "../button/ButtonLinkPrimary.tsx";
+import ButtonLinkSecondary from "../button/ButtonLinkSecondary.tsx";
+import LineIcon from "../display/LineIcon.tsx";
+import LayerStack from "../layers/LayerStack.tsx";
+import PageLink from "../navigation/PageLink.tsx";
 import { DataService } from "../../services/dataService.tsx";
-import { LuPhone, LuMail } from "react-icons/lu";
-import ScrollReveal from "../animation/ScrollReveal.tsx";
+import { FormatService } from "../../services/formatService.ts";
+
+// The marks of every highlight, in the same order
+const Marks = [YearMarks, ProjectMarks, PartnerMarks];
 
 function ProfileSection() {
-  const profile = DataService.getProfile();
+  const { fullName, role, description, highlights } = DataService.getProfile();
+  const { contactUrl } = DataService.getStudio();
+  const [first, ...others] = FormatService.sentences(description);
 
   return (
-    <div className="mx-auto w-full max-w-[1300px]">
-      <ScrollReveal>
-        <div className="grid grid-cols-1 items-center gap-8 min-[650px]:grid-cols-12 min-[650px]:gap-5">
-          <div className="col-span-1 flex justify-center min-[650px]:col-span-4 lg:col-span-3">
-            <ProfileImage alt={`Portrait of ${profile.fullName}`} />
-          </div>
+    <section id="top" className="band">
+      {/* SplashService opens the page over this part */}
+      <div
+        id="hero"
+        className="cells lg:min-h-[max(600px,min(100svh-var(--spacing-header)-178px,800px))] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-2"
+      >
+        <div className="@container cell flex flex-col justify-center px-pad pt-[clamp(44px,11vw,72px)] pb-[clamp(56px,14vw,92px)] lg:py-12">
+          {/* From the edge of the window to the logo: faint behind the text, clear near the logo */}
+          <TangleCanvas className="absolute top-0 left-[calc(-1*var(--bleed))] h-full w-[calc(100%+2*var(--bleed))] mask-[linear-gradient(to_bottom,rgb(0_0_0/0.38)_76%,#000)] [--bleed:max(var(--spacing-margin),calc((100vw-1760px)/2))] lg:w-[calc(100%+var(--bleed))] lg:mask-[linear-gradient(to_right,rgb(0_0_0/0.38)_72%,#000_94%)]" />
 
-          <div
-            data-bg-mute
-            className="col-span-1 flex flex-col items-center gap-4 text-center min-[650px]:col-span-8 min-[650px]:items-start min-[650px]:text-left lg:col-span-9"
-          >
-            <Badge
-              text="Available for hire"
-              bgColor="bg-green-300/50 dark:bg-green-800/30"
-              textColor="text-green-600"
-              icon={
-                <div className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-green-600 opacity-100 motion-safe:animate-ping"></span>
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-600"></span>
-                </div>
-              }
-            />
+          <h1 className="relative text-[min(104px,100cqw/7.66)] leading-[0.99] font-medium tracking-[-0.042em] whitespace-nowrap">
+            <span className="block">{fullName}</span>{" "}
+            <span className="mt-[0.3em] block text-[0.46em] leading-[1.1] tracking-tighter text-soft">
+              {role}
+            </span>
+          </h1>
 
-            <Title text={profile.fullName} brow={profile.role} />
+          {/* Its first sentence is enough on phones, so the layers are in sight */}
+          <p className="relative mt-[26px] max-w-[50ch] text-lead text-soft">
+            {first} <span className="max-sm:hidden">{others.join(" ")}</span>
+          </p>
 
-            <Paragraph text={profile.description} />
-
-            <div className="flex flex-wrap items-center justify-center gap-2 min-[650px]:justify-start">
-              <IconLinkSecondary
-                icon={LuPhone}
-                label={`Phone ${profile.socialLinks.phone}`}
-                href={`tel:${profile.socialLinks.phone}`}
-                className="p-3"
-              />
-
-              <IconLinkSecondary
-                icon={LuMail}
-                label={`Email ${profile.socialLinks.email}`}
-                href={`mailto:${profile.socialLinks.email}`}
-                className="p-3"
-              />
-
-              <IconLinkSecondary
-                icon={MinimalistIcon}
-                label="Minimalist studio"
-                href={profile.socialLinks.minimalist}
-                className="p-3"
-              />
-
-              <IconLinkSecondary
-                icon={FaLinkedinIn}
-                label="LinkedIn"
-                href={profile.socialLinks.linkedin}
-                className="p-3"
-              />
-
-              <IconLinkSecondary
-                icon={FaGithub}
-                label="GitHub"
-                href={profile.socialLinks.github}
-                className="p-3"
-              />
-            </div>
-          </div>
-
-          <div className="col-span-1 w-full min-[650px]:col-span-12">
-            <Divider className="mb-6 min-[650px]:mt-6 min-[650px]:mb-8" />
-
-            <div
-              data-bg-mute
-              className="grid grid-cols-1 divide-y divide-zinc-200 pb-8 min-[650px]:grid-cols-3 min-[650px]:divide-x min-[650px]:divide-y-0 min-[650px]:pb-0 dark:divide-zinc-800"
-            >
-              {profile.highlights.map((highlight) => (
-                <div
-                  key={highlight.description}
-                  className="flex flex-col py-4 text-center first:pt-0 last:pb-0 min-[650px]:py-0 min-[650px]:first:pt-0 min-[650px]:last:pb-0"
-                >
-                  <ProfileHighlight
-                    text={highlight.title}
-                    description={highlight.description}
-                  />
-                </div>
-              ))}
-            </div>
+          {/* Narrower on small phones, to stay next to each other */}
+          <div className="relative mt-6 flex flex-wrap gap-2.5 max-[24.25rem]:*:px-3.5 sm:mt-[34px]">
+            <ButtonLinkPrimary text="Start a project" href={contactUrl} />
+            <ButtonLinkSecondary text="See the projects" href="#projects" />
           </div>
         </div>
-      </ScrollReveal>
 
-      <div className="hidden min-[650px]:block">
-        <ProfileScrollButton />
+        <LayerStack />
       </div>
-    </div>
+
+      <div className="cells sm:grid-cols-2 lg:grid-cols-4">
+        {highlights.map((highlight, index) => (
+          <ProfileFigure
+            key={highlight.title}
+            title={highlight.title}
+            description={highlight.description}
+            marks={Marks[index]}
+          />
+        ))}
+
+        <div className="cell">
+          <PageLink
+            href={contactUrl}
+            className="group act grid h-full content-center gap-1 px-pad py-[18px] lg:min-h-32"
+          >
+            <strong className="flex items-center gap-2.5 text-lg tracking-snug">
+              Available for hire
+              <span
+                aria-hidden="true"
+                className="size-[9px] animate-blink bg-current"
+              />
+            </strong>
+            <span className="flex min-h-11 items-center gap-2.5 text-base font-medium tracking-snug text-soft">
+              Start a project
+              <LineIcon icon={LuArrowUpRight} move="out" />
+            </span>
+          </PageLink>
+        </div>
+      </div>
+    </section>
   );
 }
 
